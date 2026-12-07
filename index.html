@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Бекдияр, Алматы: ролики, реклама и автоматизация с ИИ для бизнеса. Работы, кейсы, контакты.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bexy736.github.io/">
+<meta property="og:title" content="Бекдияр — ролики, реклама и автоматизация с ИИ">
+<meta property="og:description" content="Ролик на 899 тыс. просмотров, курс ПДД, автопостинг. Алматы.">
+<meta property="og:image" content="https://bexy736.github.io/thumb.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<title>Бекдияр — ролики</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: молодой видеомейкер, уверенно и коротко, без продающих слов
+   IDEA: видоискатель камеры и монтажная склейка: рамка, REC, таймкод
+   PICTURE: шоурил 9:16 в рамке видоискателя в центре первого экрана
+   COLOUR and TYPE: тёплый камень, графит, синий акцент; красный только у REC; синяя полоса про ИИ и графитовый финал. Oswald + Onest
+   LAYOUT: имя во всю ширину, под ним три колонки: текст, видоискатель, журнал цифр */
+:root{color-scheme:light;--bg:#dfdedb;--surface:#d3d2ce;--ink:#26251e;--dim:#5c5a52;--line:#bfbdb6;--accent:#2456d6;--on-accent:#fff;--rec:#ff3b2f}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,52px)}
+h3{font-size:clamp(24px,3vw,32px);font-weight:500}
+p{margin:0}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px);max-width:1340px;margin:0 auto}
+.muted{color:var(--dim)}
+.lead{font-size:clamp(17px,1.6vw,19px);max-width:34ch}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* навигация */
+.nav{position:sticky;top:0;z-index:5;display:flex;gap:20px;align-items:center;justify-content:space-between;padding:14px max(5vw,16px);background:rgba(223,222,219,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav b{font-family:Oswald,sans-serif;font-weight:500;font-size:20px;letter-spacing:.02em}
+.nav nav{display:flex;gap:22px;font-size:15px;overflow-x:auto}
+.nav nav a{text-decoration:none;color:var(--dim);flex:none;padding:6px 0}
+.nav nav a:hover{color:var(--ink)}
+.nav nav a.go{color:var(--accent);font-weight:600}
+@media(max-width:700px){.nav nav a:not(.go){display:none}}
+
+/* кнопки */
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:16px;border:1px solid var(--ink)}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* первый экран */
+.hero{padding-top:clamp(28px,4vw,56px)}
+.name{font-size:clamp(76px,17vw,232px);letter-spacing:-.01em;line-height:.86;margin:0 0 clamp(24px,3vw,40px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,360px);gap:clamp(32px,6vw,96px);align-items:stretch}
+.hero-left{display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.hero-text{display:grid;gap:24px}
+.vf{position:relative;aspect-ratio:9/16;background:var(--surface);border-radius:6px}
+.vf video{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.vf::before,.vf::after,.vf i::before,.vf i::after{content:"";position:absolute;width:26px;height:26px;border:2px solid var(--ink);z-index:2;pointer-events:none}
+.vf::before{top:-10px;left:-10px;border-right:0;border-bottom:0}
+.vf::after{top:-10px;right:-10px;border-left:0;border-bottom:0}
+.vf i::before{bottom:-10px;left:-10px;border-right:0;border-top:0}
+.vf i::after{bottom:-10px;right:-10px;border-left:0;border-top:0}
+.hud{position:absolute;inset:14px 14px auto;display:flex;justify-content:space-between;font:500 13px/1 Onest,sans-serif;z-index:2;color:#fff;text-shadow:0 1px 4px #000}
+.hud .rec{display:flex;align-items:center;gap:7px}
+.hud .rec::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--rec);animation:blink 1.6s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hud .tc{font-variant-numeric:tabular-nums}
+.log{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,3vw,40px);border-top:1px solid var(--line)}
+.log li{display:grid;gap:8px;align-content:start;padding:18px 0;border-bottom:1px solid var(--line)}
+.log b{font-family:Oswald,sans-serif;font-weight:500;color:var(--accent);font-size:clamp(34px,4vw,52px);line-height:1;white-space:nowrap}
+.log span{color:var(--dim);font-size:15px}
+@media(max-width:700px){
+ .hero-grid{grid-template-columns:minmax(0,1fr)}
+ .vf{width:min(100%,340px);justify-self:center;order:-1;margin-inline:10px}
+}
+@media(max-width:420px){.log{grid-template-columns:minmax(0,1fr)}}
+
+/* работы */
+.head{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;margin-bottom:28px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font:500 15px Onest,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--dim);cursor:pointer}
+.tabs button[aria-selected=true]{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
+.reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-color:var(--line) transparent}
+.card{flex:0 0 clamp(200px,24vw,270px);scroll-snap-align:start;display:grid;gap:12px}
+.card .media{position:relative;aspect-ratio:9/16;border-radius:6px;overflow:hidden;background:var(--surface)}
+.card .media img,.card .media video{width:100%;height:100%;object-fit:cover}
+.card button.play{position:absolute;inset:0;border:0;background:linear-gradient(transparent 60%,rgba(0,0,0,.55));cursor:pointer;display:flex;align-items:flex-end;justify-content:flex-start;padding:14px;color:#fff}
+.card button.play span{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.94);color:var(--accent)}
+.card button.play svg{width:18px;height:18px;margin-left:3px}
+.card h3{font-size:20px}
+.card p{font-size:14px;color:var(--dim)}
+.arrows{display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;font-size:18px}
+.arrows button:hover{border-color:var(--ink)}
+
+/* кейсы */
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);padding:clamp(36px,5vw,64px) 0;border-top:1px solid var(--line);align-items:center}
+.case:nth-of-type(even) .case-media{order:-1}
+.case-text{display:grid;gap:22px}
+.case dl{margin:0;display:grid;gap:16px}
+.case dt{font-weight:600;font-size:15px}
+.case dd{margin:4px 0 0;color:var(--dim);max-width:60ch}
+.case .big{color:var(--accent);font-family:Oswald,sans-serif;font-size:clamp(44px,6vw,72px);line-height:1;font-weight:600}
+.case-media img,.case-media video{border-radius:6px;width:100%}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.duo>:nth-child(2){margin-top:48px}
+.stack3{display:grid;gap:14px}
+.phone{max-width:320px;justify-self:center;width:100%}
+.note{font-size:13px;color:var(--dim);margin-top:10px}
+@media(max-width:820px){.case{grid-template-columns:minmax(0,1fr)}.case:nth-of-type(even) .case-media{order:0}}
+
+/* обложки */
+.covers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px);align-items:center}
+.covers img{border-radius:6px}
+@media(max-width:820px){.covers{grid-template-columns:minmax(0,1fr)}}
+
+/* услуги */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px;border-top:1px solid var(--line)}
+@media(max-width:820px){.svc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}@media(max-width:520px){.svc{grid-template-columns:minmax(0,1fr)}}
+.svc div{padding:26px 0 30px;border-bottom:1px solid var(--line);display:grid;gap:10px;align-content:start}
+.svc h3{font-size:24px}
+.svc p{color:var(--dim);max-width:40ch}
+
+/* шаги */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;gap:10px;align-content:start;padding-top:18px;border-top:2px solid var(--ink)}
+.steps li::before{content:counter(s);font-family:Oswald,sans-serif;font-size:44px;line-height:1;color:var(--accent)}
+.steps b{font-size:18px}
+.steps span{color:var(--dim)}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* обо мне */
+.about{display:grid;grid-template-columns:minmax(220px,420px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.about img{border-radius:6px;aspect-ratio:1/1;object-fit:cover;width:100%}
+.about .txt{display:grid;gap:18px;max-width:58ch}
+.about .txt p{font-size:18px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tools span{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;color:var(--dim)}
+@media(max-width:700px){.about{grid-template-columns:minmax(0,1fr)}.about img{max-width:420px}}
+
+/* полосы во всю ширину */
+.wide{width:100%}
+.wide.blue{background:var(--accent);color:var(--on-accent)}
+.wide.dark{background:var(--ink);color:var(--bg)}
+
+/* ИИ */
+.ai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(28px,5vw,80px);align-items:start}
+.ai-intro{display:grid;gap:20px}
+.ai-intro p{font-size:clamp(17px,1.6vw,20px);max-width:36ch}
+.ai-intro .small{font-size:16px;opacity:.85}
+.ai ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;border-top:1px solid rgba(255,255,255,.35)}
+.ai li{padding:20px 0 22px;border-bottom:1px solid rgba(255,255,255,.35);display:grid;gap:6px;align-content:start}
+.ai li b{font-family:Oswald,sans-serif;font-weight:500;font-size:24px;line-height:1.1}
+.ai li span{opacity:.85;max-width:40ch}
+.wide.blue :focus-visible{outline-color:#fff}
+@media(max-width:900px){.ai{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.ai ul{grid-template-columns:minmax(0,1fr)}}
+
+/* цена */
+.price{margin-top:clamp(36px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,5vw,80px);padding:clamp(24px,3vw,36px);background:var(--surface);border-radius:6px;align-items:center}
+.price h3{font-size:clamp(28px,3.4vw,40px)}
+.price p{font-size:18px;max-width:52ch}
+@media(max-width:820px){.price{grid-template-columns:minmax(0,1fr)}}
+
+/* контакты */
+.contact{text-align:left;display:grid;gap:28px}
+.contact h2{font-size:clamp(56px,11vw,150px);line-height:.9}
+.contact .plain{opacity:.75;font-size:15px}
+.dark .btn{border-color:var(--bg)}
+.dark .btn.solid{border-color:var(--accent)}
+.dark .btn:hover{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.dark :focus-visible{outline-color:var(--bg)}
+footer{padding:28px max(5vw,16px) 40px;color:var(--bg);opacity:.7;font-size:14px;border-top:1px solid rgba(223,222,219,.2);max-width:1340px;margin:0 auto}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hud .rec::before{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <b>Бекдияр</b>
+  <nav>
+    <a href="#works">Работы</a>
+    <a href="#cases">Кейсы</a>
+    <a href="#ai">ИИ</a>
+    <a href="#services">Что делаю</a>
+    <a href="#about">Обо мне</a>
+    <a class="go" href="#contact">Написать</a>
+  </nav>
+</header>
+
+<main>
+<section class="band hero">
+  <h1 class="name">Бекдияр</h1>
+  <div class="hero-grid">
+    <div class="hero-left">
+    <div class="hero-text">
+      <p class="lead">Делаю ролики, рекламу и автоматизацию для бизнеса в Алматы. Работаю с ИИ: нахожу, где он может забрать рутину и сделать работу удобнее.</p>
+      <div class="btns">
+        <a class="btn solid" href="https://t.me/knsbai">Написать в Telegram</a>
+        <a class="btn" href="https://wa.me/77019414252">WhatsApp</a>
+      </div>
+    </div>
+    <ul class="log">
+      <li><b>899 тыс.</b><span>просмотров у ролика «Кто главный на кольце» — до этого ролики аккаунта набирали 2–4 тыс.</span></li>
+      <li><b>17</b><span>роликов за месяц для автошколы по контент-плану</span></li>
+      <li><b>7</b><span>уроков курса ПДД: слайды, видео и тесты</span></li>
+      <li><b>70 тыс.</b><span>подписчиков у двух аккаунтов клиента</span></li>
+    </ul>
+    </div>
+    <div class="vf">
+      <i></i>
+      <div class="hud"><span class="rec">REC</span><span class="tc" id="tc">00:00:00</span></div>
+      <video id="showreel" src="v/showreel.mp4" poster="v/showreel.jpg" autoplay muted loop playsinline preload="auto" aria-label="Шоурил: отрывки из роликов"></video>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="works">
+  <div class="head">
+    <h2>Работы</h2>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="arrows"><button type="button" id="prev" aria-label="Назад">←</button><button type="button" id="next" aria-label="Дальше">→</button></div>
+  </div>
+  <div class="reel" id="reel" tabindex="0" aria-label="Ролики"></div>
+</section>
+
+<section class="band" id="cases">
+  <h2>Кейсы</h2>
+
+  <article class="case">
+    <div class="case-text">
+      <h3>Контент для автошколы ZARUL AUTO</h3>
+      <dl>
+        <div><dt>Задача</dt><dd>У автошколы два аккаунта в Instagram, Алматы и Талдыкорган. Ролики набирали 2–4 тыс. просмотров, нужны были ролики, которые смотрят до конца и пересылают друзьям.</dd></div>
+        <div><dt>Что сделал</dt><dd>Контент-план на месяц и анимированные ролики по ПДД пять раз в неделю: сериал «Алихан учится водить», квизы, «Знак дня», разборы штрафов. У каждой рубрики свой стиль. Сценарий, анимацию, озвучку и субтитры делаю сам, каждое правило сверяю с ПДД РК.</dd></div>
+        <div><dt>Результат</dt><dd><span class="big">899 тыс.</span><br>просмотров и 37 тыс. лайков у ролика «Кто главный на кольце». «Тебе моргнули дальним» — 791 тыс., «Кольцо, часть 2» — 135 тыс., «Мигающий жёлтый» — 15 тыс. Формат начали повторять другие автошколы.</dd></div>
+      </dl>
+    </div>
+    <div class="case-media duo">
+      <video src="v/ring.mp4" poster="v/ring.jpg" controls playsinline preload="none"></video>
+      <video src="v/dalniy.mp4" poster="v/dalniy.jpg" controls playsinline preload="none"></video>
+    </div>
+  </article>
+
+  <article class="case">
+    <div class="case-text">
+      <h3>Курс ПДД под ключ</h3>
+      <dl>
+        <div><dt>Задача</dt><dd>Автошколе нужен был новый теоретический курс по ПДД РК, который любой учитель может провести по готовым материалам.</dd></div>
+        <div><dt>Что сделал</dt><dd>Семь офлайн-уроков: слайды для проектора, 33 видеоурока в 3D (больше двух часов), сценарий для учителя по минутам, памятки, карточки урока. Ученики отвечают на вопросы экзамена с телефона прямо на уроке, учитель сразу видит результаты.</dd></div>
+        <div><dt>Результат</dt><dd>Уроки и тест проверены на живой группе учеников. Все правила и цифры в уроках сверены с ПДД РК.</dd></div>
+      </dl>
+    </div>
+    <div class="case-media stack3">
+      <video src="v/lesson.mp4" poster="v/lesson.jpg" controls playsinline preload="none" aria-label="Фрагмент видеоурока про знак «Движение прямо»"></video>
+      <img src="v/slide_0.jpg" alt="Титульный слайд урока 6 «Перекрёстки: кто едет первым»" loading="lazy">
+    </div>
+  </article>
+
+  <article class="case">
+    <div class="case-text">
+      <h3>Автопостинг с ИИ</h3>
+      <dl>
+        <div><dt>Задача</dt><dd>Ролики выкладывали вручную в два аккаунта и TikTok, на вопросы «сколько стоит» в директе отвечали с задержкой.</dd></div>
+        <div><dt>Что сделал</dt><dd>Написал программу. Ролики встают в план, бот в Telegram присылает каждый пост на согласование с кнопками «Ок», «Поправить», «Убрать». После «Ок» ролик сам выходит в Instagram и TikTok в нужное время, а бот сообщает, что вышло. На вопрос о цене в директе и под комментариями приходит готовый ответ. Подписи пишет ИИ по готовому промпту, а цены и телефоны берутся из таблицы — ИИ их не придумывает.</dd></div>
+        <div><dt>Результат</dt><dd>Тестовые публикации в Instagram и TikTok вышли. Подключение к аккаунтам автошколы в работе.</dd></div>
+      </dl>
+    </div>
+    <div class="case-media duo">
+      <img class="phone" src="v/bot.jpg" alt="Бот в Telegram: план публикации с кнопками Ок, Поправить, Убрать" loading="lazy">
+      <img class="phone" src="v/reply.jpg" alt="Автоответ на комментарий «сколько стоит?» с ценами" loading="lazy">
+      <p class="note" style="grid-column:1/-1">Экраны из презентации для клиента.</p>
+    </div>
+  </article>
+
+  <article class="case">
+    <div class="case-text">
+      <h3>Реклама с автоответами</h3>
+      <dl>
+        <div><dt>Задача</dt><dd>Перед декабрьским набором автошколе нужны были заявки из Instagram и Facebook.</dd></div>
+        <div><dt>Что сделал</dt><dd>Сделал рекламные ролики и макеты: старт групп, цены с рассрочкой, страх сесть за руль, филиалы рядом с домом. Настроил кампанию на переписки. Написал приветствие, автоответы и сообщения-напоминания в WhatsApp для тех, кто спросил цену и пропал. Ответы о цене в директе и под комментариями умеет давать программа автопостинга.</dd></div>
+        <div><dt>Результат</dt><dd><span class="big">35</span><br>переписок за первые дни по Алматы при расходе $78. В лучший день переписка обходилась в $1,27, все их дал ролик «Сдали».</dd></div>
+      </dl>
+    </div>
+    <div class="case-media duo">
+      <video src="v/sdali.mp4" poster="v/sdali.jpg" controls playsinline preload="none"></video>
+      <img src="v/ads_grid.jpg" alt="Четыре рекламных макета: старт 9–10 декабря, цены, страх сесть за руль, филиалы" loading="lazy">
+    </div>
+  </article>
+</section>
+
+<section class="band" id="covers">
+  <div class="covers">
+    <div class="case-text">
+      <h2>Обложки и профиль</h2>
+      <p class="lead">Одна система обложек для двух аккаунтов: шрифт, цвета, шаблоны под восемь рубрик и метка города. Прошли шесть раундов правок, сделали 23 обложки. К ним — конструктор в браузере и инструкция, чтобы автошкола делала новые обложки сама. Ещё сделал шаблоны постов с отзывами выпускников и обложки для хайлайтов.</p>
+    </div>
+    <img src="v/covers_grid.jpg" alt="Сетка профиля с обложками роликов ZARUL AUTO" loading="lazy">
+  </div>
+</section>
+
+<section class="band" id="sites">
+  <div class="covers">
+    <div class="case-text">
+      <h2>Сайты</h2>
+      <p class="lead">Делаю сайты под задачу клиента. Для автошколы собрал сайт-методичку курса ПДД: уроки, сценарии видео, пакеты для производства и тесты. Ещё сделал страницу-предложение по автоматизации: что изменится и что нужно от клиента.</p>
+    </div>
+    <div class="stack3">
+      <img src="v/site_kurs.jpg" alt="Сайт-методичка «Курс ПДД Республики Казахстан»" loading="lazy">
+      <img src="v/site_offer.jpg" alt="Страница-предложение «Ролики выходят сами»" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<div class="wide blue" id="ai">
+<section class="band">
+  <div class="ai">
+    <div class="ai-intro">
+      <h2>Работаю с ИИ</h2>
+      <p>Смотрю, как устроена ваша работа, и ищу, куда можно встроить ИИ: где он сэкономит время, уберёт ручную рутину и сделает удобнее вам и клиентам.</p>
+      <p class="small">Всё это я уже делаю для автошколы. Если у вас есть дело, которое каждый день делают руками, расскажите о нём: скорее всего, его можно упростить.</p>
+    </div>
+    <ul>
+      <li><b>Реклама</b><span>Креативы и тексты в нескольких вариантах, чтобы быстро найти тот, что приводит заявки.</span></li>
+      <li><b>Директ</b><span>Ответ на «сколько стоит» приходит сразу. Цены берутся из вашей таблицы, а не придумываются.</span></li>
+      <li><b>Монтаж</b><span>Рутину монтажа делают скрипты, а я трачу время на то, чтобы ролик досмотрели.</span></li>
+      <li><b>Озвучка</b><span>Клонировал голос лица автошколы: новый текст звучит его голосом уже через несколько минут.</span></li>
+      <li><b>Публикация</b><span>Пост приходит на согласование в Telegram, после «Ок» выходит сам в нужное время.</span></li>
+      <li><b>Обучение</b><span>Курсы, слайды и тесты, которые ученики проходят с телефона прямо на уроке.</span></li>
+    </ul>
+  </div>
+</section>
+</div>
+
+<section class="band" id="services">
+  <h2 style="margin-bottom:28px">Что делаю</h2>
+  <div class="svc">
+    <div><h3>Анимированные ролики</h3><p>Объясняющие Reels и TikTok и реклама с кадрами из нейросетей: сценарий, анимация, озвучка, субтитры. Делаю с помощью ИИ, поэтому быстро.</p></div>
+    <div><h3>Монтаж ваших съёмок</h3><p>Снимаете на телефон — я собираю ролик: лучшие дубли, субтитры, перебивки, музыка, всё в безопасной зоне Instagram.</p></div>
+    <div><h3>Обложки и оформление</h3><p>Единый стиль профиля: обложки Reels, шаблоны под рубрики, сетка, которая выглядит цельно.</p></div>
+    <div><h3>Автоматизация</h3><p>Собираю сам и встраиваю ИИ внутрь: автопостинг, ответы на частые вопросы, бот в Telegram для согласования.</p></div>
+    <div><h3>Сайты и обучающие материалы</h3><p>Сайты под задачу, курсы, слайды, видеоуроки и тесты для учебных центров и экспертов.</p></div>
+    <div><h3>Реклама с автоответами</h3><p>Реклама в Instagram и Facebook: креативы, тексты, настройка. Подключаю автоответы, чтобы заявка не остывала.</p></div>
+  </div>
+</section>
+
+<section class="band" id="process">
+  <h2 style="margin-bottom:32px">Как работаю</h2>
+  <ol class="steps">
+    <li><b>Вы пишете мне</b><span>Рассказываете о бизнесе и о том, что нужно.</span></li>
+    <li><b>Предлагаю идею</b><span>Показываю стиль и пример, договариваемся о сроках.</span></li>
+    <li><b>Делаю</b><span>Присылаю на проверку и вношу правки.</span></li>
+    <li><b>Отдаю готовое</b><span>Можем продолжить: веду контент каждый месяц.</span></li>
+  </ol>
+  <div class="price">
+    <h3>Сколько стоит</h3>
+    <p>Цена зависит от того, насколько сложная работа и какой объём. Опишите задачу, и я назову цену и срок.</p>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="about">
+    <img src="v/me.jpg" alt="Бекдияр в кресле, руки подняты, надпись Absolute Vibecoder" loading="lazy">
+    <div class="txt">
+      <h2>Обо мне</h2>
+      <p>Мне 18, живу в Алматы. Учусь на кибербезопасность и уже год пишу программы вместе с ИИ, это называют вайбкодингом. Так появились мои боты, автопостинг и сайты. Прошёл курсы по таргету и SMM.</p>
+      <p>Сейчас веду контент автошколы ZARUL AUTO: ролики, обложки, курс, автоматизацию и рекламу.</p>
+      <p class="muted">Люблю, когда ролик досматривают до конца. Поэтому сначала разбираю, как устроены ролики, которые уже набрали просмотры, и только потом делаю свой.</p>
+      <div class="tools"><span>Claude</span><span>Remotion</span><span>ElevenLabs</span><span>DaVinci Resolve</span><span>CapCut</span><span>Figma</span><span>Python</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="wide dark">
+<section class="band contact" id="contact">
+  <h2>Напишите мне</h2>
+  <div class="btns">
+    <a class="btn solid" href="https://t.me/knsbai">Telegram @knsbai</a>
+    <a class="btn" href="https://wa.me/77019414252">WhatsApp +7 701 941 42 52</a>
+  </div>
+  <p class="plain">Отвечаю в Telegram и WhatsApp. Можно просто прислать ссылку на ваш Instagram.</p>
+</section>
+<footer>Бекдияр, Алматы, 2026</footer>
+</div>
+</main>
+
+<script>
+{
+const W = {
+  anim: [
+    ['ring','Кто главный на кольце','899 тыс. просмотров, 37 тыс. лайков'],
+    ['dalniy','Тебе моргнули дальним','791 тыс. просмотров'],
+    ['kolco','Кольцо, часть 2','135 тыс. просмотров'],
+    ['narushenie','Найди 3 нарушения','Квиз с видом сверху'],
+    ['skorost','Превысил на +21','Штрафы за скорость на спидометре'],
+    ['alihan','Алихан учится водить','Сериал в изометрии, серия 2'],
+    ['obgon','Можно обгонять?','Квиз от первого лица'],
+    ['kamery','Камера видит ремень и телефон','Тёмный стиль, штрафы'],
+    ['stop','СТОП','Тормозной путь, посчитан по формуле'],
+    ['rain','Езда в дождь','Вид из машины, данные по Алматы'],
+    ['znaki','Запрещающие знаки РК','Знаки в 3D-городе']
+  ],
+  ai: [
+    ['gta_mission','Новая миссия: получить права','Реклама в стиле игры для Алматы. Кадры Nano Banana Pro, движение Kling, интерфейс и звук собрал сам'],
+    ['gta_chit','Потрачено','Реклама для Талдыкоргана: экзамен с третьей попытки и автошкола как чит-код'],
+    ['gta_learn','Пропустить обучение?','Вторая реклама для Алматы: прокачка навыков, как в игре']
+  ],
+  edit: [
+    ['perebivki','Пробки в Алматы','Монтаж съёмки с инструктором, перебивки'],
+    ['taldyk','Набор в Талдыкоргане','Монтаж, плашки с ценами'],
+    ['razmetka','4 вида разметки','Монтаж с графикой поверх видео'],
+    ['protokol','Сдали экзамен','Выпускники с протоколами экзамена'],
+    ['sdali','Рекламный ролик «Сдали»','35 переписок из рекламы'],
+    ['taldyk_girls','Что у тебя на носу?','Монтаж для Талдыкоргана: диалог, плашки со скидкой'],
+    ['offer','Старт 9 и 10 декабря','Оффер с инструктором: субтитры, цены, призыв']
+  ],
+  own: [
+    ['kordai','Кордайский перевал','Хоррор-история, часть 1'],
+    ['styles10','Десять стилей','Один сюжет «Гололёд» в десяти стилях, чтобы клиент выбрал свой'],
+    ['styles','Пять стилей','Один сюжет в пяти стилях на выбор'],
+    ['lyric1','For the First Time','Клип с текстом песни: переписка, календарь, звонок'],
+    ['lyric2','I don’t know','Клип с текстом песни, вторая часть']
+  ]
+};
+const T = [['anim','Анимация'],['ai','Нейросети'],['edit','Монтаж'],['own','Своё']];
+const reel = document.getElementById('reel');
+const tabs = document.getElementById('tabs');
+const playIcon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+
+function render(k){
+  reel.innerHTML = W[k].map(([f,t,d]) =>
+    `<figure class="card" style="margin:0"><div class="media"><img src="v/${f}.jpg" alt="" loading="lazy"><button type="button" class="play" data-f="${f}" aria-label="Смотреть: ${t}"><span>${playIcon}</span></button></div><figcaption><h3>${t}</h3><p>${d}</p></figcaption></figure>`
+  ).join('');
+  reel.scrollTo({left:0});
+}
+tabs.innerHTML = T.map(([k,n],i) => `<button type="button" role="tab" data-k="${k}" aria-selected="${i===0}">${n}</button>`).join('');
+tabs.addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  tabs.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x===b));
+  render(b.dataset.k);
+});
+render('anim');
+
+function stopAll(except){
+  document.querySelectorAll('video').forEach(v => { if(v!==except && v.id!=='showreel') v.pause(); });
+}
+reel.addEventListener('click', e => {
+  const b = e.target.closest('button.play'); if(!b) return;
+  const m = b.parentElement, f = b.dataset.f;
+  const v = document.createElement('video');
+  v.src = `v/${f}.mp4`; v.poster = `v/${f}.jpg`; v.controls = true; v.playsInline = true;
+  m.innerHTML = ''; m.appendChild(v);
+  stopAll(v);
+  v.play().catch(()=>{});
+});
+document.addEventListener('play', e => { if(e.target.tagName==='VIDEO' && e.target.id!=='showreel') stopAll(e.target); }, true);
+
+const step = () => (reel.querySelector('.card')?.offsetWidth || 260) + 16;
+document.getElementById('prev').onclick = () => reel.scrollBy({left:-step()*2, behavior:'smooth'});
+document.getElementById('next').onclick = () => reel.scrollBy({left: step()*2, behavior:'smooth'});
+reel.addEventListener('keydown', e => {
+  if(e.key==='ArrowRight'){ e.preventDefault(); reel.scrollBy({left:step(),behavior:'smooth'}); }
+  if(e.key==='ArrowLeft'){ e.preventDefault(); reel.scrollBy({left:-step(),behavior:'smooth'}); }
+});
+
+const sr = document.getElementById('showreel'), tc = document.getElementById('tc');
+const pad = n => String(n).padStart(2,'0');
+sr.addEventListener('timeupdate', () => {
+  const t = sr.currentTime;
+  tc.textContent = `00:${pad(Math.floor(t/60))}:${pad(Math.floor(t%60))}`;
+});
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { sr.removeAttribute('autoplay'); sr.pause(); sr.controls = true; }
+}
+</script>
+</body>
+</html>
