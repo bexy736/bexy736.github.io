@@ -15,18 +15,18 @@
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: молодой видеомейкер, уверенно и коротко, без продающих слов
    IDEA: видоискатель камеры и монтажная склейка: рамка, REC, таймкод
    PICTURE: шоурил 9:16 в рамке видоискателя в центре первого экрана
-   COLOUR and TYPE: тёплый камень, графит, синий акцент; красный только у REC; синяя полоса про ИИ и графитовый финал. Oswald + Onest
+   COLOUR and TYPE: тёплый камень, графит, синий акцент; красный только у REC; синяя полоса про ИИ и графитовый финал. Oswald + Inter
    LAYOUT: имя во всю ширину, под ним три колонки: текст, видоискатель, журнал цифр */
 :root{color-scheme:light;--bg:#dfdedb;--surface:#d3d2ce;--ink:#26251e;--dim:#5c5a52;--line:#bfbdb6;--accent:#2456d6;--on-accent:#fff;--rec:#ff3b2f}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 img,video{display:block;max-width:100%}
 h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
@@ -67,7 +67,7 @@ p{margin:0}
 .vf::after{top:-10px;right:-10px;border-left:0;border-bottom:0}
 .vf i::before{bottom:-10px;left:-10px;border-right:0;border-top:0}
 .vf i::after{bottom:-10px;right:-10px;border-left:0;border-top:0}
-.hud{position:absolute;inset:14px 14px auto;display:flex;justify-content:space-between;font:500 13px/1 Onest,sans-serif;z-index:2;color:#fff;text-shadow:0 1px 4px #000}
+.hud{position:absolute;inset:14px 14px auto;display:flex;justify-content:space-between;font:500 13px/1 Inter,sans-serif;z-index:2;color:#fff;text-shadow:0 1px 4px #000}
 .hud .rec{display:flex;align-items:center;gap:7px}
 .hud .rec::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--rec);animation:blink 1.6s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -85,7 +85,7 @@ p{margin:0}
 /* работы */
 .head{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;margin-bottom:28px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tabs button{font:500 15px Onest,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--dim);cursor:pointer}
+.tabs button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--dim);cursor:pointer}
 .tabs button[aria-selected=true]{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
 .reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-color:var(--line) transparent}
 .card{flex:0 0 clamp(200px,24vw,270px);scroll-snap-align:start;display:grid;gap:12px}
