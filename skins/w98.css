@@ -241,3 +241,9 @@
 #w98bar span{display:flex;align-items:center;gap:10px;height:28px;padding:0 10px;box-shadow:inset -1px -1px #fff,inset 1px 1px #808080;font-style:normal}
 #w98bar span button{box-shadow:none;background:none;padding:0;height:auto}
 @media(max-width:700px){.w98-page main{margin:4px 3px 10px}.w98-page .grid-reel{grid-template-columns:repeat(2,minmax(0,1fr))}.w98-page .wk-bar .tabs{overflow-x:auto}.w98-page .band{padding:12px 10px}}
+
+/* большие экраны */
+#w98{zoom:var(--z,1)}
+.w98-page main{zoom:var(--z,1)}
+#w98bar,#w98c{zoom:var(--z,1)}
+.w98-page body{padding-bottom:calc(44px * var(--z,1))}

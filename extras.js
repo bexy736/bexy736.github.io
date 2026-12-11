@@ -1,4 +1,4 @@
-// фишки: живой статус, терминал с двойником, пасхалка, звуки
+// фишки: живой статус, терминал с помощником L, пасхалка, звуки
 {
 const $ = (s, r=document) => r.querySelector(s);
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -38,7 +38,7 @@ document.addEventListener('click', e => {
 const nav = $('.nav'), links = $('.nav nav');
 const tools = document.createElement('div'); tools.className = 'nav-tools';
 tools.innerHTML = `<button type="button" class="st" id="st" title="Время в Алматы"><i></i><span class="st-t"></span><span class="st-m"></span></button>
-<button type="button" class="ico" id="termBtn" aria-label="Открыть терминал" title="Терминал (клавиша ~)">&gt;_</button>
+<button type="button" class="ico" id="termBtn" aria-label="Открыть терминал" title="Терминал с помощником L (клавиша ~)">&gt;_</button>
 <button type="button" class="ico" id="sndBtn" aria-label="Звук"></button>`;
 nav.insertBefore(tools, links);
 const sndBtn = $('#sndBtn');
@@ -75,8 +75,8 @@ addEventListener('keydown', e => { kp = (e.key.toLowerCase?.() === KON[kp].toLow
 
 /* ---------- терминал ---------- */
 const term = document.createElement('div'); term.className = 'term'; term.hidden = true;
-term.setAttribute('role','dialog'); term.setAttribute('aria-label','Терминал');
-term.innerHTML = `<div class="term-bar"><span class="dots"><i></i><i></i><i></i></span><span>guest@bekdiyar: ~</span><button type="button" class="term-x" aria-label="Закрыть терминал">×</button></div>
+term.setAttribute('role','dialog'); term.setAttribute('aria-label','Терминал с помощником L');
+term.innerHTML = `<div class="term-bar"><span class="dots"><i></i><i></i><i></i></span><span>L · помощник Бекдияра</span><button type="button" class="term-x" aria-label="Закрыть терминал">×</button></div>
 <div class="term-out" id="tout" aria-live="polite"></div>
 <form class="term-in" id="tform" autocomplete="off"><label for="tin">guest@bekdiyar:~$</label><input id="tin" spellcheck="false" autocapitalize="off" enterkeyhint="send"></form>`;
 document.body.appendChild(term);
@@ -89,48 +89,81 @@ const typeLine = async (txt, cls='', speed=14) => { const d = print('', cls); if
   for (let i=1;i<=plain.length;i++) { d.textContent = plain.slice(0,i); if (i%3===0) SND.key(); out.scrollTop = out.scrollHeight; await wait(speed); }
   d.innerHTML = txt; };
 const L = (href, t) => `<a href="${href}">${t}</a>`;
-const TG = 'https://t.me/knsbai', WA = 'https://wa.me/77019414252';
+const TG = 'https://t.me/knsbai', WA = 'https://wa.me/77019414252', IG = 'https://instagram.com/knsbai.b';
 const PAGES = {reels:'Ролики', cases:'Кейсы', covers:'Обложки', sites:'Сайты'};
 
-// запасные ответы двойника, если нейросеть недоступна
+// запасные ответы L, если нейросеть недоступна
 const TWIN = [
-  [/привет|салам|здравств|хай|hello|hi\b/, 'Привет! Спрашивай про мои работы. Например: «сколько стоит ролик?» или «что ты делаешь?»'],
-  [/сколько|цен|стоит|прайс|деньг|бюджет|оплат/, 'Цена зависит от задачи и объёма. Опиши, что нужно, и я назову цену и срок. Удобнее всего в ' + L(TG,'Telegram') + '.'],
-  [/срок|быстро|когда|долго|дедлайн/, 'Сроки называю, когда пойму задачу. Обычно договариваемся в тот же день, как ты написал.'],
-  [/ролик|видео|анимац|reels|рилс|тикток|tiktok|монтаж/, 'Делаю анимированные ролики для Reels и TikTok: сценарий, анимацию, озвучку и субтитры. Самый популярный набрал 899 тыс. просмотров. Посмотри: ' + L(home+(onWorks?'#reels':'works.html#reels'),'ролики') + '.'],
-  [/сайт|лендинг|страниц/, 'Собираю сайты под задачу: методичку курса, страницу-предложение, этот сайт тоже мой. Примеры: ' + L(onWorks?'#sites':'works.html#sites','сайты') + '.'],
+  [/привет|салам|здравств|хай|hello|hi\b/, 'Привет! Я L, помощник Бекдияра. Спроси про его работы или скажи, что тебе нужно сделать.'],
+  [/что это|что за сайт|куда я|зачем/, 'Это портфолио Бекдияра: его работы, кейсы с цифрами и контакты. Заказать можно ролики, сайты, ботов и рекламу.'],
+  [/сколько|цен|стоит|прайс|деньг|бюджет|оплат/, 'Цена зависит от задачи и объёма. Напиши <span class="c">заявка</span>, я соберу задачу и Бекдияр ответит с ценой и сроком.'],
+  [/срок|быстро|когда|долго|дедлайн/, 'Срок Бекдияр называет, когда поймёт задачу. Обычно отвечает в тот же день.'],
+  [/ролик|видео|анимац|reels|рилс|тикток|tiktok|монтаж/, 'Бекдияр делает анимированные ролики для Reels и TikTok: сценарий, анимацию, озвучку и субтитры. Самый популярный набрал 899 тыс. просмотров. Смотри: ' + L(home+(onWorks?'#reels':'works.html#reels'),'ролики') + '.'],
+  [/сайт|лендинг|страниц/, 'Он собирает сайты под задачу: методичку курса, страницу-предложение, этот сайт тоже его. Примеры: ' + L(onWorks?'#sites':'works.html#sites','сайты') + '.'],
   [/бот|автомат|автопост|рутин|скрипт/, 'Автопостинг с согласованием в Telegram, автоответы на «сколько стоит», скрипты для монтажа. Подробно в ' + L(onWorks?'#cases':'works.html#cases','кейсах') + '.'],
-  [/реклам|таргет|заявк|лид/, 'Делаю рекламу в Instagram и Facebook: ролики, тексты, настройку и автоответы. У автошколы вышло 35 переписок за первые дни при расходе $78.'],
-  [/обложк|дизайн|профил/, 'Сделал систему обложек для двух аккаунтов автошколы: 23 обложки и конструктор, чтобы новые делали сами.'],
-  [/голос|озвуч|elevenlabs/, 'Клонировал голос лица автошколы: новый текст звучит его голосом через несколько минут.'],
-  [/кибер|безопас|взлом|хак/, 'Несколько лет изучаю кибербезопасность, поэтому слежу, чтобы всё работало надёжно. А этот сайт взламывать не надо, он и так открытый :)'],
-  [/кто ты|ты кто|о себе|расскажи|кто такой|бекдияр/, 'Я Бекдияр, вайбкодер из Алматы. Делаю ролики, сайты, ботов и автоматизацию вместе с ИИ.'],
-  [/где|город|алмат|страна|онлайн|удал/, 'Живу в Алматы. Работать можно онлайн, из любого города.'],
-  [/клиент|опыт|работал|портфол/, 'Сейчас веду контент автошколы ZARUL AUTO: ролики, обложки, курс ПДД, автоматизацию и рекламу.'],
+  [/реклам|таргет|лид/, 'Он делает рекламу в Instagram и Facebook: ролики, тексты, настройку и автоответы. У автошколы вышло 35 переписок за первые дни при расходе $78.'],
+  [/обложк|дизайн|профил/, 'Он сделал систему обложек для двух аккаунтов автошколы: 23 обложки и конструктор, чтобы новые делали сами.'],
+  [/голос|озвуч|elevenlabs/, 'Он клонировал голос лица автошколы: новый текст звучит его голосом через несколько минут.'],
+  [/кибер|безопас|взлом|хак/, 'Бекдияр несколько лет изучает кибербезопасность, поэтому следит, чтобы всё работало надёжно. А этот сайт взламывать не надо, он и так открытый :)'],
+  [/кто ты|ты кто|бот|робот/, 'Я L, ИИ-помощник Бекдияра. Рассказываю про его работы и помогаю оставить заявку.'],
+  [/о себе|расскажи|кто такой|бекдияр/, 'Бекдияр, вайбкодер из Алматы. Делает ролики, сайты, ботов и автоматизацию вместе с ИИ.'],
+  [/где|город|алмат|страна|онлайн|удал/, 'Он живёт в Алматы. Работать можно онлайн, из любого города.'],
+  [/клиент|опыт|работал|портфол/, 'Сейчас он ведёт контент автошколы ZARUL AUTO: ролики, обложки, курс ПДД, автоматизацию и рекламу.'],
   [/инструмент|чем дела|програм|стек|нейросет/, 'Claude, Remotion, ElevenLabs, DaVinci Resolve, CapCut, Figma, Python.'],
-  [/ии|ai|вайбкод|нейро/, 'Вайбкодинг — это когда создаёшь вещи вместе с ИИ: я ставлю задачу и проверяю, ИИ помогает писать код и делать рутину.'],
-  [/контакт|связ|написать|телег|ватсап|whatsapp|номер|звон/, 'Пиши: ' + L(TG,'Telegram @knsbai') + ' или ' + L(WA,'WhatsApp +7 701 941 42 52') + '.'],
-  [/спасиб|круто|класс|топ|база/, 'Спасибо! Будет задача, пиши: ' + L(TG,'Telegram') + '.'],
+  [/ии|ai|вайбкод|нейро/, 'Вайбкодинг: человек ставит задачу и проверяет результат, ИИ помогает писать код и делать рутину.'],
+  [/контакт|связ|написать|телег|ватсап|whatsapp|номер|звон|инст/, 'Пиши: ' + L(TG,'Telegram @knsbai') + ', ' + L(WA,'WhatsApp +7 701 941 42 52') + ' или ' + L(IG,'Instagram @knsbai.b') + '.'],
+  [/спасиб|круто|класс|топ|база/, 'Спасибо! Будет задача, напиши <span class="c">заявка</span>.'],
 ];
 const TWIN_URL = 'https://bek-twin.bek-twin.workers.dev';
 const thist = [];
 const localTwin = q => { const hit = TWIN.find(([r]) => r.test(q.toLowerCase()));
-  return hit ? hit[1] : 'Тут не уверен, что отвечу правильно. Лучше спроси живого меня: ' + L(TG,'Telegram') + '.'; };
-const linkify = t => esc(t).replace(/(https?:\/\/[^\s<]+[^\s<.,!?)])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/@knsbai/g, L(TG,'@knsbai'));
+  return hit ? hit[1] : 'Тут не уверен, что отвечу правильно. Лучше спроси самого Бекдияра: ' + L(TG,'Telegram') + '.'; };
+const linkify = t => esc(t).replace(/(https?:\/\/[^\s<]+[^\s<.,!?)])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/@knsbai\.b/g, '\u0001').replace(/@knsbai/g, L(TG,'@knsbai')).replace(/\u0001/g, L(IG,'@knsbai.b'));
 const twin = async q => {
-  const typing = print('двойник печатает…', 'dim typing');
-  let html = null;
+  const typing = print('L печатает…', 'dim typing');
+  let html = null, act = null;
   if (!TWIN_URL.startsWith('TWIN')) {
     try {
       const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 25000);
-      const r = await fetch(TWIN_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({q, history: thist.slice(-6)}), signal: ctl.signal});
+      const r = await fetch(TWIN_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({q, history: thist.slice(-10)}), signal: ctl.signal});
       clearTimeout(to);
-      if (r.ok) { const d = await r.json(); if (d.a) { html = linkify(d.a); thist.push({role:'user', content:q}, {role:'assistant', content:d.a}); thist.splice(0, thist.length - 6); } }
+      if (r.ok) { const d = await r.json(); if (d.a) { html = linkify(d.a); act = d.act || null; thist.push({role:'user', content:q}, {role:'assistant', content:d.a}); thist.splice(0, thist.length - 10); } }
     } catch(e) {}
   } else await wait(RM ? 0 : 500 + Math.random()*500);
   if (html === null) html = localTwin(q);
   typing.remove();
-  await typeLine('<b class="tw">двойник&gt;</b> ' + html, '', 10); };
+  await typeLine('<b class="tw">L&gt;</b> ' + html, '', 10);
+  if (act) doAct(act); };
+
+/* ---------- L: кнопки, действия на сайте, заявка ---------- */
+const chips = list => { const d = print(list.map(([t, r]) => `<button type="button" class="chip" data-run="${r}">${t}</button>`).join(''), 'chips'); return d; };
+const SECT = {ai:'ИИ', services:'Что делаю', about:'Обо мне', contact:'Контакты'};
+const isLight = () => document.documentElement.dataset.theme === 'light';
+const doAct = k => {
+  if (PAGES[k]) return chips([[`Открыть: ${PAGES[k]} →`, 'open ' + k]]);
+  if (SECT[k]) return chips([[`Показать: ${SECT[k]} →`, 'go ' + k]]);
+  if (k === 'light') { if (!isLight()) lampToggle(); return; }
+  if (k === 'dark') { if (isLight()) lampToggle(); return; }
+  if (k === 'sound') { if (!soundOn) sndBtn.click(); return; }
+  if (k === 'skin') { close(); return setTimeout(() => window.SKIN && SKIN.open(), 300); }
+  if (k === 'lead') return chips([['Оформить заявку', 'заявка']]);
+  if (k === 'tour') return chips([['Показать, что тут есть', 'тур']]);
+};
+const LEADQ = ['Что нужно сделать? Ролики, сайт, бот, реклама или что-то своё.', 'Для чего это: что за бизнес или проект?', 'Когда нужно? Можно примерно.'];
+let lead = null;
+const leadAsk = () => typeLine(`<b class="tw">L&gt;</b> ${lead.a.length + 1}/3. ${LEADQ[lead.a.length]}`, '', 8);
+const leadStart = async () => { lead = {a: []}; await typeLine('<b class="tw">L&gt;</b> Соберу заявку за три вопроса и дам кнопку, чтобы отправить её Бекдияру. Передумаете, напишите <span class="c">отмена</span>.', '', 8); leadAsk(); };
+const leadStep = async line => {
+  if (/^(отмена|cancel|exit|стоп)$/i.test(line)) { lead = null; return print('Заявку отменил.', 'dim'); }
+  lead.a.push(line.slice(0, 300));
+  if (lead.a.length < 3) return leadAsk();
+  const [what, biz, when] = lead.a; lead = null;
+  const msg = `Здравствуйте! Заявка с сайта knsbai.com\nЗадача: ${what}\nПроект: ${biz}\nСрок: ${when}`, q = encodeURIComponent(msg);
+  SND.ok();
+  print(`<b>Заявка готова</b>\nЗадача: ${esc(what)}\nПроект: ${esc(biz)}\nСрок: ${esc(when)}`, 'pre ok');
+  print(`<a class="chip go" href="${TG}?text=${q}" target="_blank" rel="noopener">Отправить в Telegram</a><a class="chip" href="${WA}?text=${q}" target="_blank" rel="noopener">Отправить в WhatsApp</a>`, 'chips');
+  print('Кнопка откроет чат с готовым текстом, останется нажать «Отправить». Цену и срок назовёт Бекдияр.', 'dim');
+};
 
 /* ---------- счётчик гостей, вкладка, привет в консоли ---------- */
 let guestN = 0;
@@ -155,24 +188,31 @@ const CMDS = {
 <span class="c">about</span>    коротко обо мне
 <span class="c">ls</span>       мои работы
 <span class="c">open</span>     открыть раздел: open cases
-<span class="c">ask</span>      спросить двойника: ask сколько стоит ролик?
+<span class="c">ask</span>      спросить L: ask сколько стоит ролик?
+<span class="c">заявка</span>   собрать заявку за три вопроса
+<span class="c">тур</span>      показать, что есть на сайте
 <span class="c">status</span>   что я сейчас делаю
 <span class="c">contact</span>  как связаться
 <span class="c">light</span> / <span class="c">dark</span>  тема
 <span class="c">sound</span>    звук вкл/выкл
 <span class="c">clear</span>    очистить экран
 <span class="c">exit</span>     закрыть
-<span class="dim">Можно просто написать вопрос, ответит двойник. Есть и секретные команды: <span class="c">secrets</span></span>`, 'pre'),
+<span class="dim">Можно просто написать вопрос, ответит L. Есть и секретные команды: <span class="c">secrets</span></span>`, 'pre'),
   whoami: () => print('Вы: <b>guest</b>' + (guestN ? ' №' + guestN : '') + ', гость сайта.\nЯ: <b>Бекдияр</b>, вайбкодер из Алматы. Ролики, сайты, боты и автоматизация с ИИ.', 'pre'),
   about: () => print('Год вайбкожу, то есть создаю вещи вместе с ИИ. Несколько лет изучаю кибербезопасность.\nСейчас веду контент автошколы ZARUL AUTO. Самый популярный ролик набрал 899 тыс. просмотров.', 'pre'),
   ls: () => print(Object.entries(PAGES).map(([k,v]) => `drwxr-xr-x  <a href="${onWorks?'#'+k:'works.html#'+k}">${k}/</a>  <span class="dim">${v}</span>`).join('\n'), 'pre'),
   open: a => { const k = (a[0]||'').replace(/\/$/,''); if (!PAGES[k]) return print('Какой раздел? ' + Object.keys(PAGES).join(', '), 'err');
     print('Открываю ' + PAGES[k] + '…', 'ok'); setTimeout(() => { location.href = onWorks ? '#'+k : 'works.html#'+k; if (onWorks) close(); }, 400); },
   cd: a => CMDS.open(a),
+  go: a => { const k = a[0]; if (!SECT[k]) return print('Какой блок? ' + Object.keys(SECT).join(', '), 'err');
+    print('Показываю: ' + SECT[k] + '…', 'ok'); setTimeout(() => { close(); if (onWorks) location.href = 'index.html#' + k; else document.getElementById(k)?.scrollIntoView({behavior: RM ? 'auto' : 'smooth'}); }, 350); },
+  'заявка': () => leadStart(), lead: () => leadStart(), order: () => leadStart(),
+  'тур': () => { close(); setTimeout(() => window.LTOUR ? LTOUR.start() : (location.href = 'index.html#tour'), 300); }, tour: () => CMDS['тур'](),
+  skin: () => doAct('skin'), 'дизайн': () => doAct('skin'),
   ask: a => a.length ? twin(a.join(' ')) : print('Спросите что-нибудь: ask сколько стоит сайт?', 'dim'),
   status: () => { const t = almaty(); print(`В Алматы ${t.s}. Сейчас: ${doing(t.h)[0]}.`); },
   date: () => CMDS.status(), time: () => CMDS.status(),
-  contact: () => print(`Telegram  ${L(TG,'@knsbai')}\nWhatsApp  ${L(WA,'+7 701 941 42 52')}`, 'pre'),
+  contact: () => print(`Telegram   ${L(TG,'@knsbai')}\nWhatsApp   ${L(WA,'+7 701 941 42 52')}\nInstagram  ${L(IG,'@knsbai.b')}`, 'pre'),
   light: () => { if (document.documentElement.dataset.theme !== 'light') lampToggle(); print('Свет включён.', 'ok'); },
   dark: () => { if (document.documentElement.dataset.theme === 'light') lampToggle(); print('Свет выключен.', 'ok'); },
   theme: () => { lampToggle(); print('Щёлк.', 'ok'); },
@@ -216,6 +256,7 @@ const run = async raw => {
   if (!sudoWait) { hist.push(line); hi = hist.length; }
   if (sudoWait) { sudoWait = false; SND.ok(); const w = open(TG, '_blank'); await typeLine('Доступ разрешён. Бекдияр нанят. ' + (w ? 'Telegram открыт в новой вкладке.' : 'Жмите: ' + L(TG,'Telegram @knsbai')), 'ok'); return; }
   const low = line.toLowerCase();
+  if (lead) return leadStep(line);
   if (/^sudo\s+hire(\s+bek|\s*$)/.test(low)) { sudoWait = true; print('[sudo] пароль для guest: <span class="dim">(любой подойдёт)</span>'); tin.type = 'password'; return; }
   if (low.startsWith('sudo')) { SND.err(); return print('guest нет в списке sudoers. Об этом будет доложено. Шучу. Попробуйте: sudo hire bekdiyar', 'err'); }
   if (/^rm\s+-rf/.test(low)) { print('Удаляю всё…', 'err'); close(); setTimeout(glitch, 250); return; }
@@ -235,8 +276,9 @@ tin.addEventListener('keydown', e => {
 let booted = false, lastFocus = null, hideT = 0;
 const openT = async () => { clearTimeout(hideT); if (!term.hidden && term.classList.contains('on')) return; lastFocus = document.activeElement; term.hidden = false; requestAnimationFrame(() => term.classList.add('on')); SND.open(); tin.focus({preventScroll:true});
   if (booted) return; booted = true; tin.disabled = true;
-  for (const [t, cls] of [['Подключаюсь к bekdiyar… ok','dim'],['Шифрование… включено','dim'],['Двойник… на связи','dim']]) await typeLine(t, cls, 8);
-  await typeLine('Добро пожаловать! Напишите <span class="c">help</span> или просто задайте вопрос.', 'ok', 10);
+  for (const [t, cls] of [['Подключаюсь к bekdiyar… ok','dim'],['Шифрование… включено','dim'],['L… на связи','dim']]) await typeLine(t, cls, 8);
+  await typeLine('<b class="tw">L&gt;</b> Я L, ИИ-помощник Бекдияра. Спросите о его работах или оставьте заявку. Команды: <span class="c">help</span>', '', 8);
+  chips([['что это за сайт?', 'что это за сайт?'], ['что умеет Бекдияр?', 'что умеет Бекдияр?'], ['показать работы', 'ls'], ['оставить заявку', 'заявка'], ['что тут можно нажать?', 'тур']]);
   tin.disabled = false; tin.focus({preventScroll:true}); };
 const close = () => { term.classList.remove('on'); clearTimeout(hideT); hideT = setTimeout(() => { term.hidden = true; }, RM ? 0 : 250); lastFocus?.focus?.({preventScroll:true}); };
 const isOpen = () => !term.hidden && term.classList.contains('on');
@@ -244,7 +286,48 @@ $('#termBtn').addEventListener('click', () => isOpen() ? close() : openT());
 st.addEventListener('click', () => { openT().then(() => run('status')); });
 $('.term-x').addEventListener('click', close);
 addEventListener('keydown', e => { if ((e.key === '`' || e.key === '~' || e.key === 'ё' || e.key === 'Ё') && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); isOpen() ? close() : openT(); } });
-out.addEventListener('click', e => { if (!e.target.closest('a') && !getSelection().toString()) tin.focus({preventScroll:true}); });
+out.addEventListener('click', e => { const c = e.target.closest('[data-run]'); if (c && !tin.disabled) { run(c.dataset.run); return; } if (!e.target.closest('a') && !getSelection().toString()) tin.focus({preventScroll:true}); });
+/* ---------- тур по сайту и приветствие от L ---------- */
+const noirNow = () => !document.documentElement.dataset.skin;
+const STEPS = [
+  ['#termBtn', 'Терминал', 'Здесь живу я, L, ИИ-помощник Бекдияра. Отвечу на вопросы о его работах и соберу заявку.'],
+  ['#sndBtn', 'Звук', 'Включает и выключает звуки сайта: щелчки, лампочку, терминал.'],
+  ['[aria-label="Сменить дизайн"]', 'Дизайн', 'У сайта три вида: Нуар, Мемы и Windows 98. Переключаются здесь.'],
+  ['#lamp', 'Лампочка', 'Нажмите на неё, и сайт станет светлым. Ещё раз, и снова тёмным.'],
+  ['.nav nav a.go', 'Написать', 'Кнопка ведёт к контактам: Telegram, WhatsApp и Instagram. Ниже на странице работы и кейсы с цифрами.'],
+];
+let tourEl = null, tourI = 0, tourSteps = [];
+const tourPlace = () => { if (!tourEl) return; const [sel] = tourSteps[tourI], t = $(sel); if (!t) return;
+  const z = +getComputedStyle(document.body).zoom || 1, r = t.getBoundingClientRect(), pad = 6, ring = tourEl.firstChild, card = tourEl.lastChild;
+  const x = (r.left - pad) / z, y = (r.top - pad) / z, w = (r.width + pad * 2) / z, h = Math.min(r.height + pad * 2, 150) / z, vw = innerWidth / z;
+  Object.assign(ring.style, {left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px'});
+  const cw = Math.min(320, vw - 24); card.style.width = cw + 'px';
+  card.style.left = Math.max(12, Math.min(vw - cw - 12, x + w / 2 - cw / 2)) + 'px'; card.style.top = (y + h + 14) + 'px'; };
+const tourShow = () => { const [, ttl2, txt] = tourSteps[tourI], card = tourEl.lastChild, last = tourI === tourSteps.length - 1;
+  card.innerHTML = `<p class="lt-h"><b>L</b><span>${esc(ttl2)}</span><i>${tourI + 1}/${tourSteps.length}</i></p><p class="lt-t">${esc(txt)}</p><div class="lt-b"><button type="button" data-t="skip">${last ? 'Спросить L' : 'Пропустить'}</button><button type="button" class="go" data-t="next">${last ? 'Понятно' : 'Дальше'}</button></div>`;
+  tourPlace(); card.querySelector('.go').focus({preventScroll: true}); };
+const tourEnd = () => { if (!tourEl) return; tourEl.remove(); tourEl = null; removeEventListener('resize', tourPlace); try { localStorage.lhi = '1'; } catch (e) {} };
+const tourStart = () => { if (tourEl || !noirNow()) return; hiEnd(); if (isOpen()) close(); $('.skinp')?.classList.remove('on');
+  tourSteps = STEPS.filter(([sel]) => { const t = $(sel); return t && t.getBoundingClientRect().width > 0; }); if (!tourSteps.length) return;
+  scrollTo({top: 0, behavior: 'auto'}); tourI = 0;
+  tourEl = document.createElement('div'); tourEl.className = 'ltour'; tourEl.setAttribute('role', 'dialog'); tourEl.setAttribute('aria-label', 'Тур по сайту');
+  tourEl.innerHTML = '<i class="lt-ring"></i><div class="lt-card"></div>'; document.body.append(tourEl);
+  tourEl.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return;
+    if (b.dataset.t === 'next' && tourI < tourSteps.length - 1) { tourI++; return tourShow(); }
+    const ask = b.dataset.t === 'skip' && tourI === tourSteps.length - 1; tourEnd(); if (ask) openT(); });
+  addEventListener('resize', tourPlace); tourShow(); };
+addEventListener('keydown', e => { if (e.key === 'Escape') tourEnd(); });
+window.LTOUR = {start: tourStart};
+let hiEl = null;
+const hiEnd = () => { if (!hiEl) return; hiEl.remove(); hiEl = null; try { localStorage.lhi = '1'; } catch (e) {} };
+const hiShow = () => { if (hiEl || tourEl || !noirNow() || isOpen()) return;
+  hiEl = document.createElement('div'); hiEl.className = 'lhi'; hiEl.setAttribute('role', 'dialog'); hiEl.setAttribute('aria-label', 'Приветствие от L');
+  hiEl.innerHTML = '<button type="button" class="lhi-x" data-h="x" aria-label="Закрыть">×</button><p class="lhi-h"><b>L</b><span>ИИ-помощник Бекдияра</span></p><p class="lhi-t">Это портфолио Бекдияра. Он делает ролики, сайты и ботов на заказ, здесь его работы и контакты. Показать, что тут есть?</p><div class="lt-b"><button type="button" data-h="ask">Спросить L</button><button type="button" class="go" data-h="tour">Показать</button></div>';
+  document.body.append(hiEl); requestAnimationFrame(() => hiEl && hiEl.classList.add('on'));
+  hiEl.addEventListener('click', e => { const b = e.target.closest('[data-h]'); if (!b) return; const k = b.dataset.h; hiEnd(); if (k === 'tour') tourStart(); else if (k === 'ask') openT(); }); };
+if (!onWorks) { let seen = false; try { seen = !!localStorage.lhi; } catch (e) {}
+  if (location.hash === '#tour') setTimeout(tourStart, 1200); else if (!seen) setTimeout(hiShow, RM ? 1200 : 6500); }
+
 }
 
 /* стопка полароидов в «Обо мне»: клик листает мемы */
@@ -291,7 +374,7 @@ out.addEventListener('click', e => { if (!e.target.closest('a') && !getSelection
 
 /* выбор дизайна: плашка при первом заходе и кнопка в шапке */
 (() => {
-  const SK = [['noir', 'Нуар'], ['mem', 'Мемы'], ['w98', 'Windows 98']], V = 10, root = document.documentElement;
+  const SK = [['noir', 'Нуар'], ['mem', 'Мемы'], ['w98', 'Windows 98']], V = 11, root = document.documentElement;
   // цифры первого экрана запоминаем до того, как страница начнёт их отсчитывать с нуля
   window.W98LOG = [...document.querySelectorAll('.log li')].map(li => [li.querySelector('b').textContent.trim(), li.querySelector('span').textContent.trim()]);
   const w98 = on => { if (window.W98) return W98.toggle(on); if (!on) return;
@@ -320,7 +403,6 @@ out.addEventListener('click', e => { if (!e.target.closest('a') && !getSelection
     b.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>';
     b.addEventListener('click', () => p.classList.contains('on') ? p.classList.remove('on') : open()); tools.append(b); }
   if (cur() === 'w98') w98(true);
-  if (!saved) setTimeout(open, 1800);
 })();
 
 /* мемы для дизайна «Мемы»: подпись вшита в саму картинку (v/mc*.jpg, исходники без текста v/mm*.jpg). В остальных дизайнах скрыты */

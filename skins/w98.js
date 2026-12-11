@@ -91,8 +91,8 @@
         if (a === 'x') close(w); else if (a === 'min') { w.hidden = true; w.dataset.min = '1'; sync(); } else w.classList.toggle('max'); });
       // таскаем за заголовок
       t.addEventListener('pointerdown', e => { if (e.target.closest('button') || mobile.matches || w.classList.contains('max')) return;
-        focus(w); const sx = e.clientX - w.offsetLeft, sy = e.clientY - w.offsetTop; t.setPointerCapture(e.pointerId);
-        const mv = ev => { w.style.left = Math.max(-w.offsetWidth + 80, Math.min(dsk.clientWidth - 80, ev.clientX - sx)) + 'px'; w.style.top = Math.max(0, Math.min(dsk.clientHeight - 24, ev.clientY - sy)) + 'px'; };
+        focus(w); const z = +getComputedStyle(desk).zoom || 1; const sx = e.clientX / z - w.offsetLeft, sy = e.clientY / z - w.offsetTop; t.setPointerCapture(e.pointerId);
+        const mv = ev => { w.style.left = Math.max(-w.offsetWidth + 80, Math.min(dsk.clientWidth - 80, ev.clientX / z - sx)) + 'px'; w.style.top = Math.max(0, Math.min(dsk.clientHeight - 24, ev.clientY / z - sy)) + 'px'; };
         const up = () => { t.removeEventListener('pointermove', mv); t.removeEventListener('pointerup', up); t.removeEventListener('pointercancel', up); };
         t.addEventListener('pointermove', mv); t.addEventListener('pointerup', up); t.addEventListener('pointercancel', up); });
       t.addEventListener('dblclick', e => { if (!e.target.closest('button')) w.classList.toggle('max'); });
