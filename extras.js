@@ -149,20 +149,29 @@ const doAct = k => {
   if (k === 'lead') return chips([['Оформить заявку', 'заявка']]);
   if (k === 'tour') return chips([['Показать, что тут есть', 'тур']]);
 };
-const LEADQ = ['Что нужно сделать? Ролики, сайт, бот, реклама или что-то своё.', 'Для чего это: что за бизнес или проект?', 'Когда нужно? Можно примерно.'];
+const LEADQ = ['Что нужно сделать? Ролики, сайт, бот, реклама или что-то своё.', 'Для чего это: что за бизнес или проект?', 'Когда нужно? Можно примерно.', 'Как с вами связаться? Ник в Telegram или Instagram, либо номер WhatsApp. Его увидит только Бекдияр.'];
 let lead = null;
-const leadAsk = () => typeLine(`<b class="tw">L&gt;</b> ${lead.a.length + 1}/3. ${LEADQ[lead.a.length]}`, '', 8);
-const leadStart = async () => { lead = {a: []}; await typeLine('<b class="tw">L&gt;</b> Соберу заявку за три вопроса и дам кнопку, чтобы отправить её Бекдияру. Передумаете, напишите <span class="c">отмена</span>.', '', 8); leadAsk(); };
+const leadAsk = () => typeLine(`<b class="tw">L&gt;</b> ${lead.a.length + 1}/${LEADQ.length}. ${LEADQ[lead.a.length]}`, '', 8);
+const leadStart = async () => { lead = {a: []}; await typeLine('<b class="tw">L&gt;</b> Задам четыре вопроса и передам заявку Бекдияру. Передумаете, напишите <span class="c">отмена</span>.', '', 8); leadAsk(); };
 const leadStep = async line => {
   if (/^(отмена|cancel|exit|стоп)$/i.test(line)) { lead = null; return print('Заявку отменил.', 'dim'); }
-  lead.a.push(line.slice(0, 300));
-  if (lead.a.length < 3) return leadAsk();
-  const [what, biz, when] = lead.a; lead = null;
-  const msg = `Здравствуйте! Заявка с сайта knsbai.com\nЗадача: ${what}\nПроект: ${biz}\nСрок: ${when}`, q = encodeURIComponent(msg);
-  SND.ok();
-  print(`<b>Заявка готова</b>\nЗадача: ${esc(what)}\nПроект: ${esc(biz)}\nСрок: ${esc(when)}`, 'pre ok');
-  print(`<a class="chip go" href="${TG}?text=${q}" target="_blank" rel="noopener">Отправить в Telegram</a><a class="chip" href="${WA}?text=${q}" target="_blank" rel="noopener">Отправить в WhatsApp</a>`, 'chips');
-  print('Кнопка откроет чат с готовым текстом, останется нажать «Отправить». Цену и срок назовёт Бекдияр.', 'dim');
+  if (lead.a.length === LEADQ.length - 1 && line.replace(/\s/g, '').length < 3) return print('Нужен ник или номер, иначе Бекдияр не сможет ответить.', 'err');
+  lead.a.push(line.slice(0, lead.a.length === LEADQ.length - 1 ? 120 : 300));
+  if (lead.a.length < LEADQ.length) return leadAsk();
+  const [what, biz, when, contact] = lead.a; lead = null;
+  const q = encodeURIComponent(`Здравствуйте! Заявка с сайта knsbai.com\nЗадача: ${what}\nПроект: ${biz}\nСрок: ${when}`);
+  const self = `<a class="chip" href="${TG}?text=${q}" target="_blank" rel="noopener">Написать в Telegram</a><a class="chip" href="${WA}?text=${q}" target="_blank" rel="noopener">Написать в WhatsApp</a>`;
+  print(`<b>Заявка</b>\nЗадача: ${esc(what)}\nПроект: ${esc(biz)}\nСрок: ${esc(when)}\nКонтакт: ${esc(contact)}`, 'pre');
+  const sending = print('Передаю Бекдияру…', 'dim typing'); tin.disabled = true;
+  let ok = false;
+  try { const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 15000);
+    const r = await fetch(TWIN_URL + '/lead', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({what, biz, when, contact}), signal: ctl.signal});
+    clearTimeout(to); if (r.ok) ok = !!(await r.json()).delivered;
+  } catch (e) {}
+  sending.remove(); tin.disabled = false; tin.focus({preventScroll: true});
+  if (ok) { SND.ok(); print('Заявка у Бекдияра. Он напишет вам сам, цену и срок назовёт в ответе.', 'ok');
+    print('Не хотите ждать? Напишите ему сами, текст заявки уже подставлен:', 'dim'); print(self, 'chips'); }
+  else { SND.err(); print('Сама заявка не ушла. Отправьте её одной кнопкой, текст уже подставлен:', 'err'); print(self.replace('class="chip"', 'class="chip go"'), 'chips'); }
 };
 
 /* ---------- счётчик гостей, вкладка, привет в консоли ---------- */
@@ -189,7 +198,7 @@ const CMDS = {
 <span class="c">ls</span>       мои работы
 <span class="c">open</span>     открыть раздел: open cases
 <span class="c">ask</span>      спросить L: ask сколько стоит ролик?
-<span class="c">заявка</span>   собрать заявку за три вопроса
+<span class="c">заявка</span>   оставить заявку Бекдияру
 <span class="c">тур</span>      показать, что есть на сайте
 <span class="c">status</span>   что я сейчас делаю
 <span class="c">contact</span>  как связаться
