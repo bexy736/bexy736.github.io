@@ -1,0 +1,160 @@
+/* шкура «Мемы»: белый лист, чёрный Arial, блоки как реакционные мемы: подпись сверху, картинка снизу. Грузится только когда выбрана */
+:root[data-skin=mem],:root[data-skin=mem][data-theme=light]{color-scheme:light;--bg:#fff;--surface:#fff;--ink:#000;--head:#000;--dim:#3d3d3d;--line:#000;--accent:#000;--on-accent:#fff;--rec:#e00000;--navbg:#fff;--deep:#fff;--shadow:#0000;--r:0px;--mono:Arial,Helvetica,sans-serif;--mf:Arial,Helvetica,"Liberation Sans",sans-serif}
+[data-skin=mem] body{font:18px/1.45 var(--mf);background:#fff}
+[data-skin=mem] :is(h1,h2,h3,.nav b,.log b,.tile-t,.tile-m b,.ai li b,.sl-big,.steps li::before,.case .big){font-family:var(--mf);text-transform:none;letter-spacing:-.02em;font-weight:700}
+[data-skin=mem] .lamp,[data-skin=mem] .hero>.wall,[data-skin=mem] .sband,[data-skin=mem] .chap,[data-skin=mem] .show-prog,[data-skin=mem] .money,[data-skin=mem] .tile::before,[data-skin=mem] .tile::after,[data-skin=mem] .tile-n,[data-skin=mem] .sl-n,[data-skin=mem] .pstack>i{display:none}
+[data-skin=mem] [data-speed],[data-skin=mem] .hero .name{translate:none!important;opacity:1!important}
+
+/* одна колонка, как лента */
+[data-skin=mem] .band,[data-skin=mem] footer{max-width:720px;padding-inline:16px}
+[data-skin=mem] .band{padding-block:44px}
+[data-skin=mem] main>section,[data-skin=mem] .card-s{border-top:2px solid #000}
+[data-skin=mem] .hero{border-top:0}
+[data-skin=mem] .card-s{position:relative;top:auto!important;transform:none;border-radius:0;box-shadow:none;background:#fff;overflow:visible}
+[data-skin=mem] .card-s::after{display:none}
+[data-skin=mem] .curtain>.wide{min-height:0}
+[data-skin=mem] .card-s.curtain .contact{padding-block:44px}
+[data-skin=mem] .wide.blue,[data-skin=mem] .wide.dark{background:#fff;color:#000}
+
+/* шапка */
+[data-skin=mem] .nav{backdrop-filter:none;background:#fff;border-bottom:2px solid #000;padding-block:10px}
+[data-skin=mem] .nav b{font-size:20px}
+[data-skin=mem] .nav nav{font:400 16px var(--mf);text-transform:none;gap:16px}
+[data-skin=mem] .nav nav a{color:#0000ee;text-decoration:underline}
+[data-skin=mem] .nav nav a::before{content:none}
+[data-skin=mem] .nav nav a.go{color:#fff;background:#000;text-decoration:none;padding:6px 12px}
+[data-skin=mem] .nav-tools .ico{border-radius:0;border-color:#000;color:#000}
+
+/* первый экран */
+[data-skin=mem] .kicker{font:400 15px var(--mf);color:#000;box-shadow:none;background:none}
+[data-skin=mem] .kicker i{background:#00b300}
+[data-skin=mem] .name{font-family:"Arial Black",Arial,Helvetica,sans-serif;font-weight:900;font-size:clamp(52px,14vw,112px);line-height:1;letter-spacing:-.05em;margin-bottom:20px}
+[data-skin=mem] .hero-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+[data-skin=mem] .lead{font-size:20px;max-width:none}
+[data-skin=mem] .lead b{display:block;font-size:clamp(24px,4.4vw,30px);line-height:1.2;margin-bottom:8px}
+[data-skin=mem] .log{border-top:2px solid #000;column-gap:20px}
+[data-skin=mem] .log li{border-bottom:2px solid #000;padding:14px 0}
+[data-skin=mem] .log b{color:#000;font-size:clamp(34px,7vw,48px)}
+[data-skin=mem] .log span{color:#000;font-size:16px}
+
+/* кнопки и ссылки */
+[data-skin=mem] .btn{border-radius:0;border:2px solid #000;font-weight:700;background:#fff;color:#000;min-height:52px}
+[data-skin=mem] .btn.solid{background:#000;color:#fff;border-color:#000}
+[data-skin=mem] .btn:hover{background:#ffe600;color:#000;border-color:#000;transform:none}
+[data-skin=mem] .more{color:#0000ee}
+
+/* заголовки разделов */
+[data-skin=mem] h2{font-size:clamp(34px,7vw,48px);line-height:1.05}
+[data-skin=mem] h3{font-size:clamp(22px,4vw,26px);line-height:1.2;font-weight:700}
+[data-skin=mem] .head{margin-bottom:20px}
+[data-skin=mem] #services>h2,[data-skin=mem] #process>h2{margin-bottom:20px!important}
+
+/* мем: подпись сверху, картинка снизу */
+.mm,.mm-h{display:none}
+[data-skin=mem] .mm{display:block;margin:0;border:2px solid #000;background:#fff;width:min(400px,82%)}
+[data-skin=mem] .mm figcaption{font:700 clamp(16px,3.6vw,20px)/1.2 var(--mf);padding:10px 12px 11px;color:#000;white-space:pre-line}
+[data-skin=mem] .mm img{width:100%;height:auto}
+[data-skin=mem] .hero>.mm{margin-bottom:28px}
+[data-skin=mem] #works .mm,[data-skin=mem] .contact>.mm{margin-bottom:8px}
+[data-skin=mem] .ai-intro .mm{margin-top:8px}
+
+/* кейсы: без закрепления, все подряд */
+[data-skin=mem] .show.pin{height:auto}
+[data-skin=mem] .show.pin .show-pin{position:static;height:auto;display:block;overflow:visible}
+[data-skin=mem] .show-stage,[data-skin=mem] .show.pin .show-stage{display:grid;gap:56px}
+[data-skin=mem] .sl,[data-skin=mem] .show.pin .sl{grid-area:auto;grid-template-columns:minmax(0,1fr);gap:16px;pointer-events:auto}
+[data-skin=mem] .show.pin .sl .sl-text>*,[data-skin=mem] .show.pin .sl .sl-media{opacity:1;transform:none}
+[data-skin=mem] .sl .mm{order:-2}
+[data-skin=mem] .sl-text{gap:8px}
+[data-skin=mem] .sl-big{font-size:clamp(56px,14vw,88px);line-height:1;color:#000}
+[data-skin=mem] .sl-lab{font-size:18px;max-width:none}
+[data-skin=mem] .sl h3{margin-top:10px}
+[data-skin=mem] .sl p{color:#000;max-width:none}
+[data-skin=mem] .sl-media{order:0;justify-self:start;border:2px solid #000;outline:0;box-shadow:none;border-radius:0}
+[data-skin=mem] .sl-media img{filter:none;max-height:260px}
+[data-skin=mem] .sl-media::after{display:none}
+
+/* работы */
+[data-skin=mem] .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+[data-skin=mem] .tile{min-height:0;border:2px solid #000;border-radius:0;background:#fff;padding:14px;gap:10px;grid-template-rows:auto 1fr auto;grid-template-columns:minmax(0,1fr)}
+[data-skin=mem] .tile-t{font-size:26px;color:#0000ee;text-decoration:underline}
+[data-skin=mem] .tile-m{color:#000;font-size:16px;max-width:none}
+[data-skin=mem] .tile-m b{color:#000;font-size:34px}
+[data-skin=mem] .tile-a{display:none}
+[data-skin=mem] .tile:hover{background:#ffe600;border-color:#000;transform:none}
+[data-skin=mem] .tile:hover :is(.tile-t,.tile-m,.tile-m b){color:#000}
+[data-skin=mem] .tile:hover .tile-t{color:#0000ee}
+@media(max-width:420px){[data-skin=mem] .tiles{grid-template-columns:minmax(0,1fr)}}
+
+/* ИИ, услуги, шаги */
+[data-skin=mem] .ai{grid-template-columns:minmax(0,1fr);gap:24px}
+[data-skin=mem] .ai-intro p{font-size:20px;max-width:none}
+[data-skin=mem] .ai ul{grid-template-columns:minmax(0,1fr);border-top:2px solid #000}
+[data-skin=mem] .ai li{border-bottom:2px solid #000;padding:14px 0}
+[data-skin=mem] .ai li b{font-size:22px}
+[data-skin=mem] .ai li span{opacity:1;max-width:none}
+[data-skin=mem] .svc{grid-template-columns:minmax(0,1fr);border-top:2px solid #000}
+[data-skin=mem] .svc div{border-bottom:2px solid #000;padding:18px 0 22px}
+[data-skin=mem] .svc p{color:#000;max-width:none}
+[data-skin=mem] .svc .mm{margin-top:8px}
+[data-skin=mem] .steps{grid-template-columns:minmax(0,1fr);gap:0;border-top:2px solid #000}
+[data-skin=mem] .steps li{grid-template-columns:44px minmax(0,1fr);column-gap:8px;row-gap:2px;padding:14px 0;border-top:0;border-bottom:2px solid #000;--lh:0px}
+[data-skin=mem] .steps li::before{grid-row:1/3;font-size:40px;color:#000}
+[data-skin=mem] .steps li span{color:#000;grid-column:2}
+[data-skin=mem].anim .ln{border-top-color:#000!important}
+[data-skin=mem].anim .ln::before{display:none}
+[data-skin=mem].anim .steps li.ln{border-top-color:transparent!important}
+[data-skin=mem].anim .steps li.ln::before{content:counter(s);display:block;font:700 40px/1 var(--mf);position:static;transform:none;height:auto;background:none;transition:none}
+[data-skin=mem] .price{grid-template-columns:minmax(0,1fr);gap:12px;padding:0;margin-top:32px;background:none}
+[data-skin=mem] .price h3{font-size:clamp(30px,6vw,40px)}
+[data-skin=mem] .price p{font-size:20px;max-width:none}
+[data-skin=mem] .price .mm{margin-top:8px}
+
+/* обо мне */
+[data-skin=mem] .about{grid-template-columns:minmax(0,1fr);gap:24px}
+[data-skin=mem] .pstack{max-width:420px}
+[data-skin=mem] .about .photo,[data-skin=mem].anim .about .photo.rv,[data-skin=mem].anim .about .photo.rv.in{transform:none;box-shadow:none;border:2px solid #000;background:#fff;padding:0 0 40px}
+[data-skin=mem] .about .txt{max-width:none;gap:14px}
+[data-skin=mem] .tools span{border:2px solid #000;border-radius:0;color:#000}
+
+/* контакты и подвал */
+[data-skin=mem] .contact{gap:20px}
+[data-skin=mem] .contact .plain{opacity:1}
+[data-skin=mem] .dark .btn{border-color:#000}
+[data-skin=mem] .dark .btn.solid{border-color:#000}
+[data-skin=mem] .dark .btn:hover{background:#ffe600;color:#000;border-color:#000}
+[data-skin=mem] .bb{border:2px solid #000}
+[data-skin=mem] footer{border-top:2px solid #000;color:#000}
+
+/* страница работ и 404 */
+[data-skin=mem] :is(.case-media video,.case-media img,.covers img,.card .media){border-radius:0}
+[data-skin=mem] .tabs button,[data-skin=mem] .badge{border-radius:0}
+
+[data-skin=mem] .steps li::before{grid-column:1}
+[data-skin=mem] .steps li b{grid-column:2}
+
+/* билборда тут нет: он из «Нуара» */
+[data-skin=mem] .bb{display:none}
+[data-skin=mem] .mm-h{display:block}
+
+/* как в чате: блоки приходят сообщениями, заголовки печатаются */
+[data-skin=mem].anim :is(.rv,.mrv):not(.mm){opacity:0;transform:translateY(10px) scale(.97);transform-origin:0 100%;transition:opacity .12s linear,transform .22s cubic-bezier(.2,1.4,.4,1);transition-delay:var(--d,0s)}
+[data-skin=mem].anim :is(.rv,.mrv).in{opacity:1;transform:none}
+[data-skin=mem].anim .name .ch{transform:none;opacity:0;animation:none}
+[data-skin=mem].anim.play .name .ch{animation:mm-type .01s both;animation-delay:calc(var(--i)*75ms)}
+[data-skin=mem] .typing::after{content:"";display:inline-block;width:.08em;height:.85em;margin-left:.06em;background:#000;vertical-align:-.08em;animation:mm-caret .7s steps(1) infinite}
+@keyframes mm-type{from{opacity:0}to{opacity:1}}
+@keyframes mm-caret{50%{opacity:0}}
+
+/* остатки «Нуара»: полароид, свой курсор, кнопки-магниты */
+[data-skin=mem] .pstack,[data-skin=mem] #cur,[data-skin=mem] #torch{display:none}
+[data-skin=mem] .btn{transform:none!important}
+[data-skin=mem] .mm.mm-ph img{border-top:0}
+@media(prefers-reduced-motion:reduce){[data-skin=mem] .typing::after{animation:none}}
+/* в шапке только имя, ссылки и смена дизайна */
+[data-skin=mem] .nav-tools .st,[data-skin=mem] .nav-tools .ico:not([aria-label="Сменить дизайн"]){display:none}
+/* нуарные фото в мемном не нужны */
+[data-skin=mem] .nz{display:none}
+[data-skin=mem] .nz-head{display:block;margin-bottom:0}
+[data-skin=mem] .hero-pic{display:none}
+[data-skin=mem] .hero .log{grid-template-columns:repeat(2,minmax(0,1fr))}

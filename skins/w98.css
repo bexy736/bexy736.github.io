@@ -1,0 +1,243 @@
+/* шкура «Windows 98»: рабочий стол, окна, панель задач. Стол собирает skins/w98.js из текста страницы. Грузится только когда выбрана */
+:root[data-skin=w98],:root[data-skin=w98][data-theme=light]{color-scheme:light;--bg:#c0c0c0;--surface:#c0c0c0;--ink:#000;--head:#000;--dim:#222;--line:#808080;--accent:#000080;--on-accent:#fff;--rec:#c00000;--navbg:#c0c0c0;--deep:#c0c0c0;--shadow:#0000;--r:0px;--mono:"Courier New",Courier,monospace;
+  --f:"MS Sans Serif",Tahoma,"Segoe UI",Arial,sans-serif;--face:#c0c0c0;
+  --up:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf;
+  --down:inset -1px -1px #fff,inset 1px 1px #0a0a0a,inset -2px -2px #dfdfdf,inset 2px 2px #808080;
+  --field:inset -1px -1px #fff,inset 1px 1px #808080,inset -2px -2px #dfdfdf,inset 2px 2px #0a0a0a}
+[data-skin=w98] body{background:#008080;font:14px/1.45 var(--f);color:#000}
+[data-skin=w98] .lamp,[data-skin=w98] #cur,[data-skin=w98] #torch{display:none}
+
+/* главная: пока стол не собран, страницу не показываем; когда собран, прячем всё, кроме стола */
+[data-skin=w98]:not(.w98-page) body>main,[data-skin=w98]:not(.w98-page) body>header{visibility:hidden}
+.w98-on,.w98-on body{height:100%;overflow:hidden}
+.w98-on body>:not(#w98):not(.skinp):not(script){display:none!important}
+
+#w98{position:fixed;inset:0;display:flex;flex-direction:column;font:13px/1.4 var(--f);color:#000;user-select:none;-webkit-user-select:none;background:#008080}
+#w98 *{box-sizing:border-box}
+#w98 button{font:inherit;color:inherit}
+#w98 a{color:#0000ee}
+#w98 .dsk{position:relative;flex:1;min-height:0;overflow:hidden;background:#008080 center/cover no-repeat;image-rendering:pixelated}
+
+/* иконки стола */
+#w98 .ics{position:absolute;inset:8px auto 8px 6px;display:flex;flex-direction:column;flex-wrap:wrap;align-content:flex-start;gap:6px 4px}
+#w98 .ic{width:96px;padding:4px 2px;border:0;background:none;display:grid;justify-items:center;gap:4px;cursor:pointer;color:#fff;font-size:12px;line-height:1.15;text-align:center}
+#w98 .ic svg{width:36px;height:36px}
+#w98 .ic span{padding:1px 4px;background:#008080}
+#w98 .ic:focus-visible span,#w98 .ic:hover span{background:#000080;outline:1px dotted #fff}
+#w98 svg.px{shape-rendering:crispEdges;display:block}
+
+/* окно */
+#w98 .w{position:absolute;display:flex;flex-direction:column;min-width:240px;max-width:calc(100% - 8px);max-height:calc(100% - 8px);padding:3px;background:var(--face);box-shadow:var(--up)}
+#w98 .w[hidden]{display:none}
+#w98 .w.max{left:0!important;top:0!important;width:100%!important;height:100%!important;max-width:none;max-height:none}
+#w98 .w-t{display:flex;align-items:center;gap:6px;height:22px;padding:0 3px 0 6px;background:#808080;color:#c0c0c0;font-weight:700;cursor:default;touch-action:none;flex:none}
+#w98 .w.act .w-t{background:linear-gradient(90deg,#000080,#1084d0);color:#fff}
+#w98 .w-t b{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#w98 .w-t button{width:18px;height:16px;padding:0;border:0;background:var(--face);box-shadow:var(--up);display:grid;place-items:center;font:700 11px/1 Arial,sans-serif;color:#000;flex:none}
+#w98 .w-t button:active{box-shadow:var(--down)}
+#w98 .w-t button+button{margin-left:-4px}
+#w98 .w-t button:last-child{margin-left:0}
+#w98 .w-m{display:flex;gap:2px;padding:2px 2px 3px;flex:none}
+#w98 .w-m span{padding:1px 7px}
+#w98 .w-m span::first-letter{text-decoration:underline}
+#w98 .w-b{flex:1;min-height:0;overflow:auto;background:#fff;box-shadow:var(--field);padding:16px;margin:0 1px 1px;user-select:text;-webkit-user-select:text;font-size:14px;line-height:1.5}
+#w98 .w-b.gray{background:var(--face);box-shadow:none}
+#w98 .w-s{display:flex;gap:2px;margin-top:2px;flex:none}
+#w98 .w-s span{flex:1;padding:2px 6px;box-shadow:inset -1px -1px #fff,inset 1px 1px #808080;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+#w98 .w-s span+span{flex:none}
+
+/* кнопки */
+#w98 .b{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:4px 16px;border:0;background:var(--face);box-shadow:var(--up);color:#000;text-decoration:none;font:13px var(--f);cursor:pointer}
+#w98 .b.def{font-weight:700;outline:1px solid #000;outline-offset:0}
+#w98 .b:active{box-shadow:var(--down)}
+#w98 .b:focus-visible{outline:1px dotted #000;outline-offset:-5px}
+#w98 .row{display:flex;flex-wrap:wrap;gap:10px}
+#w98 canvas.pix{image-rendering:pixelated;display:block;max-width:100%;object-fit:contain;object-position:0 50%}
+#w98 h3{font:700 16px/1.25 var(--f);text-transform:none;letter-spacing:0;color:#000;margin:0}
+#w98 p{margin:0}
+
+/* Бекдияр.exe */
+#w98 .exe{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+#w98 .exe-l{display:grid;gap:14px;align-content:start}
+#w98 .exe-l .lead{font-size:16px;max-width:none}
+#w98 .exe-l .lead b{display:block;font-size:20px;line-height:1.3;margin-bottom:6px}
+#w98 .onl{color:#008000;font-weight:700;font-size:12px}
+#w98 .onl::before{content:"● "}
+#w98 .ph{display:grid;gap:6px;justify-items:center;font-size:12px}
+#w98 .ph canvas{width:100%;height:auto;image-rendering:pixelated;box-shadow:var(--field);padding:2px;background:#000}
+#w98 .ph .row{gap:6px}
+#w98 .ph .b{min-height:24px;padding:2px 10px;font-size:12px}
+
+/* Статистика.xls */
+#w98 .xls{padding:0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);align-content:start}
+#w98 .xls>*{padding:10px 12px;border-right:1px solid #c0c0c0;border-bottom:1px solid #c0c0c0;display:flex;align-items:center;font-size:13px;line-height:1.4}
+#w98 .xls>.hd{padding:1px 12px;background:var(--face);box-shadow:var(--up);font-weight:700;font-size:12px;border:0;position:sticky;top:0}
+
+/* Блокнот */
+#w98 .txt{font:14px/1.5 var(--mono);white-space:pre-wrap}
+#w98 .txt::after{content:"";display:inline-block;width:8px;height:15px;background:#000;vertical-align:-2px;animation:w98-blink 1s steps(1) infinite}
+@keyframes w98-blink{50%{opacity:0}}
+
+/* Сообщение */
+#w98 .msg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;padding:16px 14px 12px}
+#w98 .msg svg{width:36px;height:36px}
+#w98 .msg .row{grid-column:1/-1;justify-content:center}
+#w98 .msg .b{min-width:104px}
+
+/* Проводник */
+#w98 .tb{display:flex;flex-wrap:wrap;gap:2px 14px;padding:4px 8px;border-top:1px solid #808080;box-shadow:inset 0 1px #fff;flex:none}
+#w98 .ad{display:flex;align-items:center;gap:8px;padding:3px 4px 5px 8px;flex:none}
+#w98 .ad i{flex:1;font-style:normal;background:#fff;box-shadow:var(--field);padding:3px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#w98 .ex{padding:0;display:grid;grid-template-columns:minmax(200px,.75fr) minmax(0,1.5fr)}
+#w98 .ex-s{padding:18px 16px;border-right:1px solid #c0c0c0;display:grid;gap:10px;align-content:start}
+#w98 .ex-s h2{font:700 26px/1.1 var(--f);text-transform:none;letter-spacing:0;color:#000;margin:0;padding-bottom:8px;border-bottom:4px solid;border-image:linear-gradient(90deg,#e03030 25%,#f0c000 25% 50%,#30a030 50% 75%,#3090e0 75%) 1}
+#w98 .ex-s small{color:#666;font-size:12px}
+#w98 .ex-s img{width:100%;max-height:200px;object-fit:contain;object-position:0 0;image-rendering:auto}
+#w98 .ex-g{padding:14px 10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:14px 6px;align-content:start}
+#w98 .fi{border:0;background:none;padding:4px 2px;display:grid;justify-items:center;gap:6px;font-size:12px;line-height:1.2;text-align:center;cursor:pointer;color:#000;text-decoration:none}
+#w98 .fi svg{width:36px;height:36px}
+#w98 .fi span{padding:1px 4px}
+#w98 .fi small{color:#444;font-size:11px;line-height:1.25}
+#w98 .fi.sel span,#w98 .fi:focus-visible span{background:#000080;color:#fff;outline:1px dotted #fff;outline-offset:-1px}
+
+/* документы */
+#w98 .doc{display:grid;gap:14px}
+#w98 .doc h2{font:700 22px/1.15 var(--f);text-transform:none;letter-spacing:0;color:#000080;margin:0}
+#w98 .doc .it{display:grid;gap:3px;padding-top:10px;border-top:1px solid #c0c0c0}
+#w98 .doc ol{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:n}
+#w98 .doc ol li{counter-increment:n;display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 6px}
+#w98 .doc ol li::before{content:counter(n);grid-row:1/3;font:700 22px/1 var(--f);color:#000080}
+#w98 .doc ol li span{grid-column:2}
+#w98 .tip{background:#ffffe1;border:1px solid #000;padding:10px 12px;display:grid;gap:4px}
+
+/* проигрыватель и корзина */
+#w98 .pl{padding:0;background:#000;display:grid}
+#w98 .pl video{width:100%;max-height:58vh;display:block;background:#000}
+#w98 .pc{display:flex;align-items:center;gap:6px;padding:6px 2px 4px;flex:none}
+#w98 .pc .b{min-height:26px;padding:0 12px}
+#w98 .pc i{flex:1;height:8px;background:#fff;box-shadow:var(--field);position:relative}
+#w98 .pc i u{position:absolute;inset:2px auto 2px 2px;width:0;background:#000080}
+#w98 .bin{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+#w98 .bin img{width:100%;height:auto;border:1px solid #000}
+
+/* панель задач */
+#w98 .bar{position:relative;z-index:9000;flex:none;height:34px;display:flex;align-items:center;gap:4px;padding:3px 3px 2px;background:var(--face);box-shadow:inset 0 1px #dfdfdf,inset 0 2px #fff}
+#w98 .st98{display:flex;align-items:center;gap:5px;height:26px;padding:0 8px 0 5px;border:0;background:var(--face);box-shadow:var(--up);font-weight:700;cursor:pointer;flex:none}
+#w98 .st98 svg{width:18px;height:18px}
+#w98 .st98[aria-expanded=true]{box-shadow:var(--down)}
+#w98 .tk{flex:1;min-width:0;display:flex;gap:3px;overflow:hidden}
+#w98 .tk button{flex:0 1 160px;min-width:0;height:26px;padding:0 8px;border:0;background:var(--face);box-shadow:var(--up);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+#w98 .tk button.on{box-shadow:var(--down);font-weight:700;background:#dcdcdc}
+#w98 .tr{display:flex;align-items:center;gap:10px;height:26px;padding:0 10px;box-shadow:inset -1px -1px #fff,inset 1px 1px #808080;flex:none}
+#w98 .tr button{border:0;background:none;padding:0;cursor:pointer}
+#w98 .sm{position:absolute;z-index:9001;left:3px;bottom:32px;width:230px;padding:3px 3px 3px 30px;background:var(--face);box-shadow:var(--up);display:grid}
+#w98 .sm[hidden]{display:none}
+#w98 .sm::before{content:"Бекдияр 98";position:absolute;left:3px;top:3px;bottom:3px;width:24px;background:linear-gradient(#000080,#1084d0);color:#fff;font:700 14px var(--f);writing-mode:vertical-rl;transform:rotate(180deg);padding:6px 3px;text-align:left}
+#w98 .sm button{display:flex;align-items:center;gap:10px;padding:5px 10px 5px 8px;border:0;background:none;text-align:left;cursor:pointer}
+#w98 .sm button svg{width:22px;height:22px;flex:none}
+#w98 .sm button:hover,#w98 .sm button:focus-visible{background:#000080;color:#fff;outline:0}
+#w98 .sm hr{width:100%;margin:3px 0;border:0;border-top:1px solid #808080;border-bottom:1px solid #fff}
+
+/* телефон: окна идут подряд, стол листается */
+@media(max-width:700px){
+  .w98-on,.w98-on body{height:auto;overflow:visible}
+  #w98{position:static;min-height:100svh;font-size:14px}
+  #w98 .dsk{overflow:visible;display:grid;gap:10px;padding:8px 6px 46px;background-attachment:fixed;background-size:cover}
+  #w98 .ics{display:none}
+  #w98 .w{position:static;width:auto!important;height:auto!important;max-width:none;max-height:none;min-width:0;scroll-margin-top:8px}
+  #w98 .w-t{background:linear-gradient(90deg,#000080,#1084d0)!important;color:#fff!important}
+  #w98 #w-exe{order:1}#w98 #w-xls{order:2}#w98 #w-cases{order:3}#w98 #w-player{order:4}#w98 #w-works{order:5}#w98 #w-svc{order:6}#w98 #w-how{order:7}#w98 #w-txt{order:8}#w98 #w-bin{order:9}#w98 #w-net{order:10}#w98 #w-msg{order:11}
+  #w98 .w-t{height:26px;font-size:14px}
+  #w98 .w-t button{display:none}
+  #w98 .w-b{overflow:visible;font-size:15px;padding:14px 12px}
+  #w98 .w-m span{padding:1px 6px}
+  #w98 .exe{grid-template-columns:minmax(0,1fr)}
+  #w98 .ph{max-width:260px}
+  #w98 .ex{grid-template-columns:minmax(0,1fr)}
+  #w98 .ex .ex-g{order:-1;border-bottom:1px solid #c0c0c0;grid-template-columns:repeat(3,minmax(0,1fr))}
+  #w98 .ex-s{border-right:0}
+  #w98 .b{min-height:40px;font-size:15px}
+  #w98 .ph .b{min-height:32px;font-size:13px}
+  #w98 .pl video{max-height:70vh}
+  #w98 .bar{position:fixed;left:0;right:0;bottom:0;height:40px}
+  #w98 .st98,#w98 .tr{height:32px}
+  #w98 .tk{visibility:hidden}
+  #w98 .sm{bottom:38px;max-height:calc(100svh - 50px);overflow:auto}
+  #w98 .sm button{padding:8px 10px 8px 8px;font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){#w98 .txt::after{animation:none}}
+
+/* остальные страницы (работы, 404): окно проводника на бирюзовом столе, рамку и панель задач добавляет w98.js */
+.w98-page body{background:#008080;padding-bottom:44px}
+.w98-page body>header.nav{display:none}
+.w98-page main{background:var(--face);box-shadow:var(--up);max-width:1180px;margin:8px auto 12px;padding:3px}
+#w98c{font:13px/1.4 var(--f);user-select:none;-webkit-user-select:none}
+#w98c .w-t{display:flex;align-items:center;gap:6px;height:22px;padding:0 6px;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font-weight:700}
+#w98c .w-t svg{width:16px;height:16px;flex:none}
+#w98c .w-m{display:flex;flex-wrap:wrap;gap:2px;padding:2px}
+#w98c .w-m span{padding:1px 7px}
+#w98c .w-m span::first-letter{text-decoration:underline}
+#w98c .tb{display:flex;flex-wrap:wrap;gap:2px 16px;padding:5px 8px;border-top:1px solid #808080;box-shadow:inset 0 1px #fff}
+#w98c .tb a{color:#000;text-decoration:none;font-weight:700}
+#w98c .tb span{color:#808080}
+#w98c .ad{display:flex;align-items:center;gap:8px;padding:3px 4px 5px 8px}
+#w98c .ad i{flex:1;min-width:0;font-style:normal;background:#fff;box-shadow:var(--field);padding:3px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w98-page :is(h1,h2,h3,.case .big){font-family:var(--f);text-transform:none;letter-spacing:0;font-weight:700;color:#000}
+.w98-page [data-speed]{translate:none!important}
+.w98-page.anim .rv{opacity:1;transform:none;transition:none}
+.w98-page .band{max-width:none;padding:14px 16px}
+.w98-page .wk-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding-bottom:10px}
+.w98-page .wk-top .back{display:none}
+.w98-page .wk-top h1{font-size:24px;line-height:1.2}
+.w98-page .wk-top p{margin:0;font-size:14px;color:#000;max-width:none}
+/* вкладки как закладки свойств */
+.w98-page .wk-bar{position:static;background:none;border:0;backdrop-filter:none;padding:0 6px}
+.w98-page .wk-bar .tabs{max-width:none;padding:0 4px;gap:0;align-items:flex-end}
+.w98-page .tabs button{min-height:0;border:0;border-radius:0;background:var(--face);color:#000;font:13px var(--f);padding:5px 14px;box-shadow:inset 1px 1px #fff,inset -1px 0 #0a0a0a,inset -2px 0 #808080}
+.w98-page .tabs button[aria-selected=true]{background:var(--face);color:#000;font-weight:700;padding:8px 16px 6px}
+.w98-page .wk-bar .tabs sup{font:11px var(--f)}
+.w98-page .subtabs{gap:6px;margin-bottom:16px}
+.w98-page .subtabs button{box-shadow:var(--up);padding:5px 14px}
+.w98-page .subtabs button[aria-selected=true]{box-shadow:var(--down);padding:5px 14px}
+.w98-page .panel{background:#fff;box-shadow:var(--field);margin:0 4px 4px}
+.w98-page .panel>.band:first-child{padding-top:16px}
+/* ролики как файлы с эскизами */
+.w98-page .grid-reel{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 12px}
+.w98-page .card{gap:6px}
+.w98-page :is(.case-media video,.case-media img,.covers img,.card .media){border-radius:0;outline:1px solid #000;outline-offset:0}
+.w98-page .card h3{font-size:13px;line-height:1.25}
+.w98-page .card p{font-size:12px;color:#444;line-height:1.3}
+.w98-page .card button.play span{border-radius:0;width:34px;height:28px;background:var(--face);box-shadow:var(--up);color:#000}
+.w98-page .case{padding:20px 0;gap:24px;border-top:1px solid #c0c0c0;align-items:start}
+.w98-page .case:first-of-type{border-top:0;padding-top:0}
+.w98-page .case h3{font-size:20px}
+.w98-page .case dt{color:#000080}
+.w98-page .case dd{color:#000}
+.w98-page .case .big{font-size:30px;color:#000080}
+.w98-page .badge{border:1px solid #000;border-radius:0;background:#ffffe1;color:#000;font:12px var(--f);text-transform:none}
+.w98-page .badge::before{background:#008000;border-radius:0}
+.w98-page .covers{gap:24px;align-items:start}
+.w98-page .covers h2{font-size:20px}
+.w98-page .covers .lead,.w98-page .lead{font-size:14px;max-width:none}
+.w98-page .duo>:nth-child(2){margin-top:0}
+/* низ: серое сообщение вместо афиши */
+.w98-page .wide.dark{background:var(--face);color:#000}
+.w98-page .wk-cta{align-items:center;justify-content:flex-start;gap:12px 20px;padding:12px 16px}
+.w98-page .wk-cta .saul{display:none}
+.w98-page .btn{min-height:32px;border-radius:0;border:0;background:var(--face);box-shadow:var(--up);color:#000;font:13px var(--f);padding:4px 16px;transform:none!important}
+.w98-page .btn.solid{font-weight:700;outline:1px solid #000}
+.w98-page .btn:hover{background:var(--face);color:#000}
+.w98-page .btn:active{box-shadow:var(--down)}
+.w98-page footer{color:#000;border:0;max-width:none;padding:6px 16px 10px;font:12px var(--f)}
+.w98-page .lost{color:#000}
+.w98-page .lost .chap{display:none}
+/* панель задач на страницах */
+#w98bar{position:fixed;z-index:60;left:0;right:0;bottom:0;height:36px;display:flex;align-items:center;gap:4px;padding:3px 3px 2px;background:var(--face);box-shadow:inset 0 1px #dfdfdf,inset 0 2px #fff;font:13px var(--f);color:#000}
+#w98bar a,#w98bar button{display:flex;align-items:center;gap:5px;height:28px;padding:0 10px;border:0;background:var(--face);box-shadow:var(--up);color:#000;text-decoration:none;font:inherit;cursor:pointer}
+#w98bar a{font-weight:700}
+#w98bar a svg{width:18px;height:18px}
+#w98bar b{flex:0 1 180px;min-width:0;height:28px;padding:5px 10px;box-shadow:var(--down);background:#dcdcdc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#w98bar i{flex:1}
+#w98bar span{display:flex;align-items:center;gap:10px;height:28px;padding:0 10px;box-shadow:inset -1px -1px #fff,inset 1px 1px #808080;font-style:normal}
+#w98bar span button{box-shadow:none;background:none;padding:0;height:auto}
+@media(max-width:700px){.w98-page main{margin:4px 3px 10px}.w98-page .grid-reel{grid-template-columns:repeat(2,minmax(0,1fr))}.w98-page .wk-bar .tabs{overflow-x:auto}.w98-page .band{padding:12px 10px}}
