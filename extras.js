@@ -335,7 +335,10 @@ const hiShow = () => { if (hiEl || tourEl || !noirNow() || isOpen()) return;
   document.body.append(hiEl); requestAnimationFrame(() => hiEl && hiEl.classList.add('on'));
   hiEl.addEventListener('click', e => { const b = e.target.closest('[data-h]'); if (!b) return; const k = b.dataset.h; hiEnd(); if (k === 'tour') tourStart(); else if (k === 'ask') openT(); }); };
 if (!onWorks) { let seen = false; try { seen = !!localStorage.lhi; } catch (e) {}
-  if (location.hash === '#tour') setTimeout(tourStart, 1200); else if (!seen) setTimeout(hiShow, RM ? 1200 : 6500); }
+  if (location.hash === '#tour') setTimeout(tourStart, 1200); else if (!seen) {
+    // на низких экранах карточка закрыла бы кнопки первого экрана: ждём, пока человек начнёт листать
+    if (innerHeight < 620) addEventListener('scroll', () => setTimeout(hiShow, 500), {once: true, passive: true});
+    else setTimeout(hiShow, RM ? 1200 : innerWidth <= 700 ? 2600 : 6500); } }
 
 }
 
