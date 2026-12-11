@@ -25,7 +25,7 @@
 <link rel="preload" href="fonts/oswald-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{if(localStorage.theme==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
-<link rel="stylesheet" href="style.css?v=45">
+<link rel="stylesheet" href="style.css?v=47">
 <script>try{var k=localStorage.skin;if(k==="mem"||k==="w98"){document.documentElement.dataset.skin=k;document.write('<link rel="stylesheet" id="skin-css" href="/skins/'+k+'.css?v=11">')}}catch(e){}</script>
 </head>
 <body>
@@ -202,6 +202,16 @@
   </div>
   <figure class="nz nz-pin1"><img src="v/nz_phone.jpg" alt="Трубка старого телефона-автомата" loading="lazy" width="427" height="640"><figcaption>Звонить не обязательно</figcaption></figure></div>
   <p class="plain">Отвечаю в Telegram и WhatsApp. Можно просто прислать ссылку на ваш Instagram.</p>
+  <form class="rate" id="rate" hidden novalidate>
+    <p class="rate-q">Как вам сайт?</p>
+    <div class="rate-s" role="radiogroup" aria-label="Оценка сайта от 1 до 5"><button type="button" role="radio" aria-checked="false" data-s="1" aria-label="1 из 5: Плохо"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.6l-5.9 3.2 1.2-6.6L2.5 9.6l6.6-.9z"/></svg></button><button type="button" role="radio" aria-checked="false" data-s="2" aria-label="2 из 5: Так себе"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.6l-5.9 3.2 1.2-6.6L2.5 9.6l6.6-.9z"/></svg></button><button type="button" role="radio" aria-checked="false" data-s="3" aria-label="3 из 5: Нормально"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.6l-5.9 3.2 1.2-6.6L2.5 9.6l6.6-.9z"/></svg></button><button type="button" role="radio" aria-checked="false" data-s="4" aria-label="4 из 5: Хорошо"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.6l-5.9 3.2 1.2-6.6L2.5 9.6l6.6-.9z"/></svg></button><button type="button" role="radio" aria-checked="false" data-s="5" aria-label="5 из 5: Отлично"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.6l-5.9 3.2 1.2-6.6L2.5 9.6l6.6-.9z"/></svg></button><span class="rate-n" aria-live="polite"></span></div>
+    <div class="rate-more" hidden>
+      <label>Что понравилось<textarea name="good" rows="2" maxlength="500" placeholder="Можно не заполнять"></textarea></label>
+      <label><span class="rate-bl">Что не понравилось</span><textarea name="bad" rows="2" maxlength="500" placeholder="Можно не заполнять"></textarea></label>
+      <div class="rate-b"><button type="submit" class="btn solid">Отправить оценку</button><span class="rate-m" role="status"></span></div>
+      <p class="rate-p">Оценку и текст увидит только Бекдияр.</p>
+    </div>
+  </form>
 </section>
 <footer>Бекдияр, Алматы, 2026 · <a href="https://instagram.com/knsbai.b">Instagram</a> · <a href="https://t.me/knsbai">Telegram</a></footer>
 </div>
@@ -210,7 +220,7 @@
 </main>
 
 <script src="site.js?v=3"></script>
-<script src="extras.js?v=25"></script>
+<script src="extras.js?v=27"></script>
 <script src="scroll.js?v=4"></script>
 <script>
 {

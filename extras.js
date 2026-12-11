@@ -296,6 +296,36 @@ st.addEventListener('click', () => { openT().then(() => run('status')); });
 $('.term-x').addEventListener('click', close);
 addEventListener('keydown', e => { if ((e.key === '`' || e.key === '~' || e.key === 'ё' || e.key === 'Ё') && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); isOpen() ? close() : openT(); } });
 out.addEventListener('click', e => { const c = e.target.closest('[data-run]'); if (c && !tin.disabled) { run(c.dataset.run); return; } if (!e.target.closest('a') && !getSelection().toString()) tin.focus({preventScroll:true}); });
+/* ---------- оценка сайта под контактами ---------- */
+{ const f = $('#rate');
+  if (f) { f.hidden = false;
+    const NAMES = ['Плохо', 'Так себе', 'Нормально', 'Хорошо', 'Отлично'];
+    const stars = [...f.querySelectorAll('[data-s]')], more = $('.rate-more', f), nm = $('.rate-n', f), msg = $('.rate-m', f), sub = $('button[type=submit]', f);
+    let val = 0, busy = false;
+    const done = t => { f.innerHTML = `<p class="rate-q">${t}</p>`; };
+    let was = false; try { was = !!localStorage.rated; } catch (e) {}
+    if (was) done('Спасибо, ваша оценка уже у Бекдияра.');
+    else {
+      const badL = $('.rate-bl', f), enough = t => t.length >= 6 && new Set(t.toLowerCase().replace(/[^a-zа-яёәіңғүұқөһ]/g, '')).size >= 3;
+      const need = () => { const low = val <= 2; badL.textContent = low ? 'Что не понравилось, пару слов. Без этого низкая оценка не засчитается' : 'Что не понравилось'; f.bad.placeholder = low ? 'Например: долго грузится, мелкий текст' : 'Можно не заполнять'; f.bad.required = low; if (!low) { f.bad.removeAttribute('aria-invalid'); msg.textContent = ''; } };
+      const paint = n => stars.forEach((b, i) => b.classList.toggle('on', i < n));
+      const pick = n => { val = n; paint(n); stars.forEach((b, i) => { b.setAttribute('aria-checked', i + 1 === n); b.tabIndex = i + 1 === n ? 0 : -1; }); nm.textContent = `${n} из 5. ${NAMES[n - 1]}`; more.hidden = false; need(); };
+      stars.forEach((b, i) => { b.tabIndex = i ? -1 : 0;
+        b.addEventListener('click', () => pick(i + 1));
+        b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') paint(i + 1); });
+        b.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -1 : 0; if (!d) return; e.preventDefault(); const n = Math.min(5, Math.max(1, (val || i + 1) + d)); pick(n); stars[n - 1].focus(); }); });
+      $('.rate-s', f).addEventListener('pointerleave', () => paint(val));
+      f.addEventListener('submit', async e => { e.preventDefault(); if (busy || !val) return;
+        if (val <= 2 && !enough(f.bad.value.trim())) { SND.err(); f.bad.setAttribute('aria-invalid', 'true'); msg.textContent = 'Напишите пару слов, что не понравилось. Без этого низкая оценка не засчитается.'; f.bad.focus(); return; }
+        f.bad.removeAttribute('aria-invalid'); busy = true; sub.disabled = true; msg.textContent = 'Отправляю…';
+        let ok = false;
+        try { const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 15000);
+          const r = await fetch(TWIN_URL + '/rate', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({stars: val, good: f.good.value.trim(), bad: f.bad.value.trim()}), signal: ctl.signal});
+          clearTimeout(to); ok = r.ok; } catch (e) {}
+        if (ok) { SND.ok(); try { localStorage.rated = '1'; } catch (e) {} done('Спасибо! Оценка у Бекдияра.'); }
+        else { SND.err(); busy = false; sub.disabled = false; msg.textContent = 'Не отправилось. Попробуйте ещё раз чуть позже.'; } });
+    } } }
+
 /* ---------- тур по сайту и приветствие от L ---------- */
 const noirNow = () => !document.documentElement.dataset.skin;
 const STEPS = [
