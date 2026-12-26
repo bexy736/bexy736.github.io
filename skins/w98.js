@@ -22,6 +22,7 @@
     bin: svg(r(4, 1, 8, 1, '#000') + r(3, 2, 10, 2, '#000') + r(4, 3, 8, 1, '#c0c0c0') + r(4, 4, 8, 11, '#000') + r(5, 5, 6, 9, '#c0c0c0') + r(6, 6, 1, 7, '#808080') + r(9, 6, 1, 7, '#808080')),
     avi: svg(r(1, 2, 14, 12, '#000') + [2, 5, 8, 11].map(x => r(x, 3, 2, 1, '#fff') + r(x, 12, 2, 1, '#fff')).join('') + r(3, 5, 10, 6, '#008080') + r(6, 7, 4, 4, '#fff') + r(7, 6, 2, 1, '#fff') + r(5, 9, 6, 2, '#f8d848')),
     exe: svg(r(1, 2, 14, 12, '#000') + r(2, 3, 12, 10, '#c0c0c0') + r(2, 3, 12, 2, '#000080') + r(3, 6, 10, 6, '#fff')),
+    bomb: svg(r(5, 5, 6, 1, '#000') + r(4, 6, 8, 1, '#000') + r(3, 7, 10, 5, '#000') + r(4, 12, 8, 1, '#000') + r(5, 13, 6, 1, '#000') + r(7, 3, 2, 2, '#000') + r(9, 2, 2, 1, '#c0a060') + r(11, 1, 1, 1, '#c0a060') + r(12, 0, 2, 1, '#ffd800') + r(12, 1, 1, 2, '#ff6000') + r(13, 2, 2, 1, '#ffd800') + r(5, 7, 2, 2, '#fff')),
     flag: svg(r(1, 2, 6, 5, '#e03030') + r(8, 2, 6, 5, '#30a030') + r(1, 8, 6, 5, '#3090e0') + r(8, 8, 6, 5, '#f0c000')),
     err: '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#e02020" stroke="#000" stroke-width="1.5"/><path d="M10 10l12 12M22 10L10 22" stroke="#fff" stroke-width="3.5"/></svg>'
   };
@@ -103,7 +104,7 @@
 
     // 1. Бекдияр.exe
     { const b = el('div'), g = el('div', 'exe'), l = el('div', 'exe-l'), name = ($('.name').getAttribute('aria-label') || tx('.name')).toUpperCase();
-      const h = el('h1'); h.style.margin = '0'; h.append(pix(name, 60)); l.append(h);
+      const h = el('h1'); h.style.margin = '0'; h.append(pix(name, 60)); l.append(h); let k = 0, kt; h.onclick = () => { clearTimeout(kt); kt = setTimeout(() => k = 0, 1200); if (++k > 4) { k = 0; window.glitch && glitch(); } };
       const lead = el('p', 'lead', $('.lead').innerHTML); l.append(lead);
       l.append(el('div', 'row', `<a class="b def" href="${tg}">${esc(tx('.hero .btn.solid'))}</a><a class="b" href="${wa}">${esc(tx('.hero .btn:not(.solid)'))}</a>`));
       l.append(el('p', 'onl', esc(tx('.kicker'))));
@@ -185,12 +186,13 @@
       win('player', 'Ролик.avi — Проигрыватель', {x: .71, y: .12, w: .26}, b, {after: [pc], status: ['Кто главный на кольце']}); }
 
     // иконки стола и меню «Пуск»
-    const items = [['exe', 'Мой компьютер', I.pc], ['cases', 'Кейсы', I.win], ['works', 'Работы', I.dir], ['svc', 'Что делаю.doc', I.doc], ['how', 'Как работаю.hlp', I.hlp], ['txt', 'Обо мне.txt', I.txt], ['net', 'Интернет', I.net], ['bin', 'Архив 1998', I.bin]];
-    items.forEach(([id, name, ic]) => { const b = el('button', 'ic', `${ic}<span>${name}</span>`); b.type = 'button'; b.onclick = () => open(id); ics.append(b); });
+    const items = [['exe', 'Мой компьютер', I.pc], ['cases', 'Кейсы', I.win], ['works', 'Работы', I.dir], ['svc', 'Что делаю.doc', I.doc], ['how', 'Как работаю.hlp', I.hlp], ['txt', 'Обо мне.txt', I.txt], ['net', 'Интернет', I.net], ['bin', 'Архив 1998', I.bin], ['bek', 'не_открывать.exe', I.bomb]];
+    const go = id => id === 'bek' ? window.glitch && glitch({ask: 1}) : open(id);
+    items.forEach(([id, name, ic]) => { const b = el('button', 'ic', `${ic}<span>${name}</span>`); b.type = 'button'; b.onclick = () => go(id); ics.append(b); });
 
     const st = el('button', 'st98', `${I.flag}Пуск`); st.type = 'button'; st.setAttribute('aria-expanded', 'false');
     const sm = el('div', 'sm'); sm.hidden = true;
-    items.concat([['xls', 'Статистика.xls', I.doc], ['msg', 'Написать мне', I.net]]).forEach(([id, name, ic]) => { const b = el('button', '', `${ic}<span>${name}</span>`); b.type = 'button'; b.onclick = () => { menu(false); open(id); }; sm.append(b); });
+    items.concat([['xls', 'Статистика.xls', I.doc], ['msg', 'Написать мне', I.net]]).forEach(([id, name, ic]) => { const b = el('button', '', `${ic}<span>${name}</span>`); b.type = 'button'; b.onclick = () => { menu(false); go(id); }; sm.append(b); });
     sm.append(el('hr')); const sd = el('button', '', `${I.exe}<span>Сменить дизайн…</span>`); sd.type = 'button'; sd.onclick = () => { menu(false); window.SKIN && SKIN.open(); }; sm.append(sd);
     const menu = on => { sm.hidden = !on; st.setAttribute('aria-expanded', on); };
     st.onclick = e => { e.stopPropagation(); menu(sm.hidden); };

@@ -134,7 +134,7 @@ const throwAt = e => { const f = e.target.closest('.mm'); if (!f || !live) retur
   b.animate([{transform: `translate(${x0}px,${y0}px) scale(2.1) rotate(0)`}, {transform: `translate(${(x0 + x1) / 2}px,${Math.min(y0, y1) - 40 + (y0 - y1) * .3}px) scale(1.4) rotate(160deg)`, offset: .55}, {transform: `translate(${x1}px,${y1}px) scale(.8) rotate(300deg)`}], {duration: 300, easing: 'linear'}).onfinish = () => { b.remove(); splat(f, x, y); }; };
 
 const st = el('style'); st.textContent = css;
-let rs = 0; const resize = () => { clearTimeout(rs); rs = setTimeout(() => { if (!live) return; layGar(); if (fig && hero.offsetWidth) { const w = W; size(); M.forEach(m => { m.x *= W / w; if (m.y > floor) m.y = floor - m.r; }); RM ? draw() : wake(); } }, 180); };
+let rs = 0; const resize = () => { clearTimeout(rs); rs = setTimeout(() => { if (!live) return; layGar(); if (fig && hero.offsetWidth) { const w = W; size(); M.forEach(m => { m.x *= W / w; if (RM || m.y > floor) m.y = floor - m.r; }); RM ? draw() : wake(); } }, 180); };
 NY.add('mem', {
   on() { if (live) return; live = true; document.head.append(st); swap(true); $('main').prepend(gar); gn = 0; layGar(); document.addEventListener('click', throwAt); addEventListener('resize', resize); addEventListener('ny-tick', tick);
     if (!fig) return; fig.before(row); row.append(fig, pan); tick(); hero.append(cv);
