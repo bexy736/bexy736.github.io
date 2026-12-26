@@ -208,6 +208,8 @@
       sync(); };
     lay(); focus(W.exe); desk._lay = lay; addEventListener('resize', lay); mobile.addEventListener('change', lay);
     addEventListener('keydown', desk._k = e => { if (e.key === 'Escape') menu(false); });
+    // праздничные украшения стола живут в skins/ny-w98.js, им нужны наши окна
+    W98.api = {desk, dsk, bar, ics, sm, st, W, win, open, close, focus, menu, place, pix, el, esc, r, svg, I, mobile}; dispatchEvent(new Event('w98'));
   };
 
   // остальные страницы: рамка проводника вокруг содержимого и панель задач
@@ -231,7 +233,7 @@
   window.W98 = { toggle(on) {
     if (!home) { shell(on); return; }
     if (on && !desk) { build(); root.classList.add('w98-on'); scrollTo(0, 0); }
-    else if (!on && desk) { clearInterval(desk._t); removeEventListener('resize', desk._lay); removeEventListener('keydown', desk._k); $$('video', desk).forEach(v => v.pause()); desk.remove(); desk = null; for (const k in W) delete W[k]; root.classList.remove('w98-on'); }
+    else if (!on && desk) { W98.api = null; dispatchEvent(new Event('w98')); clearInterval(desk._t); removeEventListener('resize', desk._lay); removeEventListener('keydown', desk._k); $$('video', desk).forEach(v => v.pause()); desk.remove(); desk = null; for (const k in W) delete W[k]; root.classList.remove('w98-on'); }
   } };
   W98.toggle(root.dataset.skin === 'w98');
 })();
