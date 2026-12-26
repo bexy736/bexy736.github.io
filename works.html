@@ -25,8 +25,9 @@
 <link rel="preload" href="fonts/oswald-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{if(localStorage.theme==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
-<link rel="stylesheet" href="style.css?v=47">
-<script>try{var k=localStorage.skin;if(k==="mem"||k==="w98"){document.documentElement.dataset.skin=k;document.write('<link rel="stylesheet" id="skin-css" href="/skins/'+k+'.css?v=11">')}}catch(e){}</script>
+<link rel="stylesheet" href="style.css?v=48">
+<script>(function(d,m,n){m=d.getMonth();n=d.getDate();if(m===11&&n>14||m===0&&n<15){document.documentElement.setAttribute("data-ny","");document.write('<link rel="stylesheet" href="ny.css?v=1">')}})(new Date())</script>
+<script>try{var k=localStorage.skin;if(k==="mem"||k==="w98"){document.documentElement.dataset.skin=k;document.write('<link rel="stylesheet" id="skin-css" href="/skins/'+k+'.css?v=12">')}}catch(e){}</script>
 <style>html{scroll-padding-top:130px}</style>
 </head>
 <body>
@@ -174,7 +175,7 @@
 </main>
 
 <script src="site.js?v=3"></script>
-<script src="extras.js?v=28"></script>
+<script src="extras.js?v=29"></script>
 <script src="scroll.js?v=4"></script>
 <script>
 {
@@ -288,5 +289,6 @@ if (S.FINE) {
 }
 }
 </script>
+<script>if(document.documentElement.hasAttribute("data-ny"))document.write('<script src="ny.js?v=1" defer><\/script>')</script>
 </body>
 </html>

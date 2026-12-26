@@ -3,7 +3,9 @@
 const $ = (s, r=document) => r.querySelector(s);
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const onWorks = location.pathname.endsWith('works.html');
-const home = onWorks ? 'index.html' : '';
+// страница 404 открывается по любому адресу, поэтому ссылки там считаем от папки сайта
+const on404 = document.documentElement.classList.contains('e404'), ROOT = on404 ? document.currentScript.src.replace(/[^/]*$/, '') : '';
+const home = onWorks ? 'index.html' : on404 ? ROOT + 'index.html' : '', works = ROOT + 'works.html';
 
 /* ---------- звуки: синтез в браузере, без файлов ---------- */
 let ac = null, soundOn = true, gest = false;
@@ -98,10 +100,10 @@ const TWIN = [
   [/что это|что за сайт|куда я|зачем/, 'Это портфолио Бекдияра: его работы, кейсы с цифрами и контакты. Заказать можно ролики, сайты, ботов и рекламу.'],
   [/сколько|цен|стоит|прайс|деньг|бюджет|оплат/, 'Цена зависит от задачи и объёма. Напиши <span class="c">заявка</span>, я соберу задачу и Бекдияр ответит с ценой и сроком.'],
   [/срок|быстро|когда|долго|дедлайн/, 'Срок Бекдияр называет, когда поймёт задачу. Обычно отвечает в тот же день.'],
-  [/ролик|видео|анимац|reels|рилс|тикток|tiktok|монтаж/, 'Бекдияр делает анимированные ролики для Reels и TikTok: сценарий, анимацию, озвучку и субтитры. Самый популярный набрал 899 тыс. просмотров. Смотри: ' + L(home+(onWorks?'#reels':'works.html#reels'),'ролики') + '.'],
-  [/курс пдд|урок|методич|учител|обучен/, 'Он собрал курс ПДД под ключ: 15 уроков, 44 видеоурока в 3D, сценарий для учителя и тест с телефона. Подробно в ' + L(onWorks?'#cases':'works.html#cases','кейсах') + '.'],
-  [/сайт|лендинг|страниц/, 'Он собирает сайты под задачу: методичку курса, страницу-предложение, этот сайт тоже его. Примеры: ' + L(onWorks?'#sites':'works.html#sites','сайты') + '.'],
-  [/бот|автомат|автопост|рутин|скрипт/, 'Автопостинг с согласованием в Telegram, автоответы на «сколько стоит», скрипты для монтажа. Подробно в ' + L(onWorks?'#cases':'works.html#cases','кейсах') + '.'],
+  [/ролик|видео|анимац|reels|рилс|тикток|tiktok|монтаж/, 'Бекдияр делает анимированные ролики для Reels и TikTok: сценарий, анимацию, озвучку и субтитры. Самый популярный набрал 899 тыс. просмотров. Смотри: ' + L(onWorks?'#reels':works+'#reels','ролики') + '.'],
+  [/курс пдд|урок|методич|учител|обучен/, 'Он собрал курс ПДД под ключ: 15 уроков, 44 видеоурока в 3D, сценарий для учителя и тест с телефона. Подробно в ' + L(onWorks?'#cases':works+'#cases','кейсах') + '.'],
+  [/сайт|лендинг|страниц/, 'Он собирает сайты под задачу: методичку курса, страницу-предложение, этот сайт тоже его. Примеры: ' + L(onWorks?'#sites':works+'#sites','сайты') + '.'],
+  [/бот|автомат|автопост|рутин|скрипт/, 'Автопостинг с согласованием в Telegram, автоответы на «сколько стоит», скрипты для монтажа. Подробно в ' + L(onWorks?'#cases':works+'#cases','кейсах') + '.'],
   [/реклам|таргет|лид/, 'Он делает рекламу в Instagram и Facebook: ролики, тексты, настройку и автоответы. У автошколы вышло 35 переписок за первые дни при расходе $78.'],
   [/обложк|дизайн|профил/, 'Он сделал систему обложек для двух аккаунтов автошколы: 23 обложки и конструктор, чтобы новые делали сами.'],
   [/голос|озвуч|elevenlabs/, 'Он клонировал голос лица автошколы: новый текст звучит его голосом через несколько минут.'],
@@ -210,12 +212,12 @@ const CMDS = {
 <span class="dim">Можно просто написать вопрос, ответит L. Есть и секретные команды: <span class="c">secrets</span></span>`, 'pre'),
   whoami: () => print('Вы: <b>guest</b>' + (guestN ? ' №' + guestN : '') + ', гость сайта.\nЯ: <b>Бекдияр</b>, вайбкодер из Алматы. Ролики, сайты, боты и автоматизация с ИИ.', 'pre'),
   about: () => print('Год вайбкожу, то есть создаю вещи вместе с ИИ. Несколько лет изучаю кибербезопасность.\nСейчас веду контент автошколы ZARUL AUTO. Самый популярный ролик набрал 899 тыс. просмотров.', 'pre'),
-  ls: () => print(Object.entries(PAGES).map(([k,v]) => `drwxr-xr-x  <a href="${onWorks?'#'+k:'works.html#'+k}">${k}/</a>  <span class="dim">${v}</span>`).join('\n'), 'pre'),
+  ls: () => print(Object.entries(PAGES).map(([k,v]) => `drwxr-xr-x  <a href="${onWorks?'#'+k:works+'#'+k}">${k}/</a>  <span class="dim">${v}</span>`).join('\n'), 'pre'),
   open: a => { const k = (a[0]||'').replace(/\/$/,''); if (!PAGES[k]) return print('Какой раздел? ' + Object.keys(PAGES).join(', '), 'err');
-    print('Открываю ' + PAGES[k] + '…', 'ok'); setTimeout(() => { location.href = onWorks ? '#'+k : 'works.html#'+k; if (onWorks) close(); }, 400); },
+    print('Открываю ' + PAGES[k] + '…', 'ok'); setTimeout(() => { location.href = onWorks ? '#'+k : works+'#'+k; if (onWorks) close(); }, 400); },
   cd: a => CMDS.open(a),
   go: a => { const k = a[0]; if (!SECT[k]) return print('Какой блок? ' + Object.keys(SECT).join(', '), 'err');
-    print('Показываю: ' + SECT[k] + '…', 'ok'); setTimeout(() => { close(); if (onWorks) location.href = 'index.html#' + k; else document.getElementById(k)?.scrollIntoView({behavior: RM ? 'auto' : 'smooth'}); }, 350); },
+    print('Показываю: ' + SECT[k] + '…', 'ok'); setTimeout(() => { close(); if (onWorks || on404) location.href = home + '#' + k; else document.getElementById(k)?.scrollIntoView({behavior: RM ? 'auto' : 'smooth'}); }, 350); },
   'заявка': () => leadStart(), lead: () => leadStart(), order: () => leadStart(),
   'тур': () => { close(); setTimeout(() => window.LTOUR ? LTOUR.start() : (location.href = 'index.html#tour'), 300); }, tour: () => CMDS['тур'](),
   skin: () => doAct('skin'), 'дизайн': () => doAct('skin'),
@@ -365,7 +367,7 @@ const hiShow = () => { if (hiEl || tourEl || !noirNow() || isOpen()) return;
   hiEl.innerHTML = '<button type="button" class="lhi-x" data-h="x" aria-label="Закрыть">×</button><p class="lhi-h"><b>L</b><span>ИИ-помощник Бекдияра</span></p><p class="lhi-t">Это портфолио Бекдияра. Он делает ролики, сайты и ботов на заказ, здесь его работы и контакты. Показать, что тут есть?</p><div class="lt-b"><button type="button" data-h="ask">Спросить L</button><button type="button" class="go" data-h="tour">Показать</button></div>';
   document.body.append(hiEl); requestAnimationFrame(() => hiEl && hiEl.classList.add('on'));
   hiEl.addEventListener('click', e => { const b = e.target.closest('[data-h]'); if (!b) return; const k = b.dataset.h; hiEnd(); if (k === 'tour') tourStart(); else if (k === 'ask') openT(); }); };
-if (!onWorks) { let seen = false; try { seen = !!localStorage.lhi; } catch (e) {}
+if (!onWorks && !on404) { let seen = false; try { seen = !!localStorage.lhi; } catch (e) {}
   if (location.hash === '#tour') setTimeout(tourStart, 1200); else if (!seen) {
     // на низких экранах карточка закрыла бы кнопки первого экрана: ждём, пока человек начнёт листать
     if (innerHeight < 620) addEventListener('scroll', () => setTimeout(hiShow, 500), {once: true, passive: true});
@@ -417,18 +419,18 @@ if (!onWorks) { let seen = false; try { seen = !!localStorage.lhi; } catch (e) {
 
 /* выбор дизайна: плашка при первом заходе и кнопка в шапке */
 (() => {
-  const SK = [['noir', 'Нуар'], ['mem', 'Мемы'], ['w98', 'Windows 98']], V = 11, root = document.documentElement;
+  const SK = [['noir', 'Нуар'], ['mem', 'Мемы'], ['w98', 'Windows 98']], V = 12, root = document.documentElement, ROOT = root.classList.contains('e404') ? document.currentScript.src.replace(/[^/]*$/, '') : '';
   // цифры первого экрана запоминаем до того, как страница начнёт их отсчитывать с нуля
   window.W98LOG = [...document.querySelectorAll('.log li')].map(li => [li.querySelector('b').textContent.trim(), li.querySelector('span').textContent.trim()]);
   const w98 = on => { if (window.W98) return W98.toggle(on); if (!on) return;
-    const sc = document.createElement('script'); sc.src = '/skins/w98.js?v=' + V; sc.onerror = () => apply('noir'); document.head.append(sc); };
+    const sc = document.createElement('script'); sc.src = ROOT + 'skins/w98.js?v=' + V; sc.onerror = () => apply('noir'); document.head.append(sc); };
   let saved = null; try { saved = localStorage.skin || null; } catch (e) {}
   const cur = () => root.dataset.skin || 'noir';
   const apply = k => {
     let l = document.getElementById('skin-css');
     if (k === 'noir') { l && l.remove(); delete root.dataset.skin; }
     else { if (!l) { l = document.createElement('link'); l.rel = 'stylesheet'; l.id = 'skin-css'; document.head.append(l); }
-      l.href = '/skins/' + k + '.css?v=' + V; root.dataset.skin = k; }
+      l.href = ROOT + 'skins/' + k + '.css?v=' + V; root.dataset.skin = k; }
     try { localStorage.skin = k; } catch (e) {}
     p.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
     w98(k === 'w98');

@@ -409,39 +409,6 @@ footer .vis{float:right;font:400 12px var(--mono);color:var(--dim)}
 .chap{display:flex;align-items:center;gap:12px;margin:0 0 14px;font:500 13px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .chap::before{content:"";width:34px;height:2px;background:var(--accent);flex:none}
 .contact .chap{margin-bottom:22px}
-/* 404 */
-.lost{min-height:calc(100svh - 62px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
-.lost h1{font-size:clamp(110px,22vw,300px);line-height:.82;color:var(--accent);letter-spacing:-.02em}
-.lost h2{margin:14px 0 12px}
-.lost p{max-width:44ch;color:var(--dim);margin-bottom:26px}
-.lost-fig{display:flex;justify-content:center;align-items:end;height:min(60vh,520px)}
-.lost-fig svg{height:100%;overflow:visible}
-.lost-fig{--suit:#151010;--skin:#d8b8a2;--o:var(--head)}
-.lost-fig .man{transform-box:view-box;transform-origin:50% 100%;animation:lost-turn 6s cubic-bezier(.6,0,.3,1) infinite}
-.lost-fig .pants,.lost-fig .shoe{fill:var(--suit);stroke:var(--o);stroke-width:2;stroke-linejoin:round}
-.lost-fig .jacket{fill:url(#tw);stroke:var(--o);stroke-width:2;stroke-linejoin:round}
-.lost-fig .shirt{fill:#1c1719}
-.lost-fig .collar{fill:none;stroke:#3a3336;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.lost-fig .btn-s{stroke:#4a4246;stroke-width:3.5;stroke-linecap:round}
-.lost-fig .lapel{fill:none;stroke:var(--o);stroke-width:2;stroke-linecap:round}
-.lost-fig .armo{fill:none;stroke:var(--o);stroke-width:23;stroke-linecap:round;stroke-linejoin:round}
-.lost-fig .armi{fill:none;stroke:#4d4743;stroke-width:19;stroke-linecap:round;stroke-linejoin:round}
-.lost-fig .hand,.lost-fig .skinf{fill:var(--skin);stroke:var(--o);stroke-width:1.5}
-.lost-fig .fing{fill:none;stroke:var(--skin);stroke-width:5;stroke-linecap:round}
-.lost-fig .hair{fill:#1d1512;stroke:#3a2a24;stroke-width:1}
-.lost-fig .eye{fill:#151010}.lost-fig .brow{fill:none;stroke:#1d1512;stroke-width:2.4;stroke-linecap:round}.lost-fig .mouth{fill:none;stroke:#7a5548;stroke-width:1.8;stroke-linecap:round}
-.lost-fig .arm-l{transform-box:view-box;transform-origin:88px 130px;animation:lost-arm 6s ease-in-out infinite}
-.lost-fig .arm-r{transform-box:view-box;transform-origin:152px 130px;animation:lost-arm-r 6s ease-in-out infinite}
-.lost-fig .head{transform-box:view-box;transform-origin:120px 112px;animation:lost-head 6s ease-in-out infinite}
-.lost-fig .floor{stroke:var(--line);stroke-width:2}
-[data-theme=light] .lost-fig{--o:#151010}
-@keyframes lost-turn{0%,6%{transform:translateX(0) scaleX(1)}20%,44%{transform:translateX(34px) scaleX(1)}52%,56%{transform:translateX(0) scaleX(-1)}70%,94%{transform:translateX(-34px) scaleX(-1)}100%{transform:translateX(0) scaleX(1)}}
-@keyframes lost-arm{0%,12%,50%,62%,100%{transform:rotate(-52deg)}24%,44%,74%,94%{transform:rotate(0)}}
-@keyframes lost-arm-r{0%,12%,50%,62%,100%{transform:rotate(52deg)}24%,44%,74%,94%{transform:rotate(0)}}
-@keyframes lost-head{0%,18%,50%,68%,100%{transform:rotate(0)}26%{transform:rotate(9deg)}34%{transform:rotate(-7deg)}42%{transform:rotate(6deg)}76%{transform:rotate(9deg)}84%{transform:rotate(-7deg)}92%{transform:rotate(6deg)}}
-@media(max-width:760px){.lost{grid-template-columns:1fr;gap:10px;align-content:center}.lost-fig{height:34vh;order:-1}}
-@media(prefers-reduced-motion:reduce){.lost-fig .man,.lost-fig .arm-l,.lost-fig .arm-r,.lost-fig .head{animation:none}}
-
 /* билборд в контактах */
 .bb{container-type:inline-size;position:relative;display:block;width:100%;max-width:clamp(520px,calc((100svh - 500px)*1.777),1080px);aspect-ratio:16/9;overflow:hidden;background:#fbd50a;color:#d3261b;text-decoration:none;font-family:Oswald,"Arial Narrow",sans-serif;font-weight:700;text-transform:uppercase;line-height:1;box-shadow:0 30px 70px var(--shadow),0 0 0 1px #0006;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .bb:hover{transform:rotate(-.6deg) scale(1.01)}
@@ -597,3 +564,51 @@ img{height:auto}
 .rate-m,.rate-p{margin:0;font-size:13px;color:var(--dim)}
 [data-skin=w98] .rate{display:none}
 .rate textarea[aria-invalid=true]{border-color:var(--accent)}
+
+/* ---------- форма «Нуара» с 26.12.2026: блоки со скруглёнными углами, свет сверху справа, от лампы ----------
+   Меняются форма и свет, цвета сайта прежние. В «Мемах» и Windows 98 эти правила не работают. */
+:root:not([data-skin]){--r:16px;--big:28px;--lm:12px;--page:#0a0304;--lid:linear-gradient(222deg,#4a181b 0,#3a1214 6%,#2b0d0f 14%,#1f0a0c 25%,#170809 38%,#120708 54%);--palm:linear-gradient(204deg,#3a1214 0,#2a0d0f 46px,#1e0a0c 120px,#160809 300px,#120708 620px);--slab:linear-gradient(200deg,#2e0f11 0,#210b0d 70px,#170809 200px,#120708 420px);--deck:linear-gradient(200deg,#48181b 0,#381214 80px,#2e0d0f 220px,#2a0c0e 460px);--screen:linear-gradient(200deg,#1c090b 0,#110607 140px,#0a0304 460px);--edge:linear-gradient(222deg,#d98a80 0,#8f4d49 9%,#5e2d2d 26%,#3a1a1c 52%,#2c1315 78%,#3a1a1c 100%);--in:inset 0 3px 8px #ff939012,inset -3px 0 8px #ff939010,inset 0 -14px 30px #0004;--drop:0 40px 70px -30px #000;--lip:inset 0 1px 0 #ff93904d,inset 0 3px 8px #ff93900f,0 -24px 60px #000000a6;--well:#0a0304;--well-in:inset 0 2px 5px #0009,0 0 0 1px #ff93901f;--key:linear-gradient(180deg,#371114,#2a0c0e 55%,#260a0c);--key-b:#56282b #3a1a1c #2d1315;--key-in:inset 0 1px 0 #ff939026;--num:#ffffff1c;--pad:linear-gradient(200deg,#4a181b 0,#371113 40%,#2b0d0f 100%);--pad-in:0 0 0 1px #0a0304,0 0 0 2px #ff93901f,inset 0 1px 0 #ff93902e;--ico:linear-gradient(180deg,#2c0f11,#1a090b);--ico-b:#3a1a1c;--ico-in:inset 0 1px 0 #ff93901f}
+:root:not([data-skin]) body{background:var(--page)}
+/* первый экран, шапка страницы работ и «Работы»: плиты со скруглёнными углами */
+:root:not([data-skin]) .hero,:root:not([data-skin]) .wk-top,:root:not([data-skin]) #works{position:relative;isolation:isolate;overflow:hidden;max-width:none;margin:8px var(--lm);padding-inline:calc(max(5vw,16px) - var(--lm) + max(0px,(100% - 1340px)/2));border-radius:var(--big);background:var(--lid);box-shadow:var(--drop)}
+/* тонкая грань по краю, ярче там, где свет */
+:root:not([data-skin]) .hero::before,:root:not([data-skin]) .wk-top::before,:root:not([data-skin]) #works::before{content:"";position:absolute;inset:0;z-index:2;padding:1px;border-radius:inherit;pointer-events:none;background:var(--edge);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+:root:not([data-skin]) .hero::after,:root:not([data-skin]) .wk-top::after,:root:not([data-skin]) #works::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;box-shadow:var(--in)}
+:root:not([data-skin]) #works{background-image:var(--palm);margin-bottom:clamp(28px,4vw,56px)}
+:root:not([data-skin]) .hero{padding-bottom:clamp(28px,4vw,56px)}
+:root:not([data-skin]) .wk-top{padding-bottom:clamp(24px,3vw,40px)}
+/* сдвиг при прокрутке заводил заголовок на ссылку «на главную» */
+:root:not([data-skin]) .wk-top h1{translate:none!important}
+:root:not([data-skin]) .wall{display:none}
+:root:not([data-skin]) .kicker,:root:not([data-skin]) .log{background:none;box-shadow:none}
+:root:not([data-skin]) .sband.sm{border-block:0}
+/* блоки ниже: верхний край ловит свет */
+:root:not([data-skin]) .card-s:not(.curtain){background:var(--slab);box-shadow:var(--lip)}
+:root:not([data-skin]) .card-s.tone-2{background-image:var(--deck)}
+:root:not([data-skin]) .card-s.curtain{background:var(--screen);box-shadow:var(--lip)}
+/* плитки: клавиши в утопленной раме, углы рамы и клавиш из одного центра */
+:root:not([data-skin]) .tiles{gap:9px;margin-inline:-9px;padding:9px;border-radius:25px;background:var(--well);box-shadow:var(--well-in)}
+:root:not([data-skin]) .tile{border-radius:16px;background:var(--key);border-color:var(--key-b);box-shadow:var(--key-in)}
+:root:not([data-skin]) .tile::before{-webkit-text-stroke-color:var(--num)}
+:root:not([data-skin]) .tile::after{top:16px;right:16px}
+/* цена: своя скруглённая площадка */
+:root:not([data-skin]) .price{border-radius:24px;background:var(--pad);box-shadow:var(--pad-in)}
+/* кнопки в шапке = маленькие клавиши */
+:root:not([data-skin]) .nav-tools .ico{border-radius:10px;background:var(--ico);border-color:var(--ico-b);box-shadow:var(--ico-in)}
+/* остальное скругление */
+:root:not([data-skin]) .nz-film{border-radius:18px;overflow:hidden}
+:root:not([data-skin]) .nz-film img{border-radius:6px}
+:root:not([data-skin]) .bb{border-radius:var(--r)}
+:root:not([data-skin]) .nz-wide{-webkit-mask:linear-gradient(transparent 0,#000 30%,#000 60%,transparent 100%);mask:linear-gradient(transparent 0,#000 30%,#000 60%,transparent 100%)}
+:root:not([data-skin]) .nz-wide::before{display:none}
+:root:not([data-skin]) .term{border-radius:20px}
+:root:not([data-skin]) .lt-card,:root:not([data-skin]) .lhi{border-radius:18px}
+:root:not([data-skin]) .lt-h b,:root:not([data-skin]) .lhi-h b{border-radius:9px}
+@media (max-width:760px){
+  :root:not([data-skin]){--r:14px;--big:22px;--lm:6px}
+  :root:not([data-skin]) .tiles{gap:7px;margin-inline:-7px;padding:7px;border-radius:20px}
+  :root:not([data-skin]) .tile{border-radius:13px}
+  :root:not([data-skin]) #works{margin-bottom:20px}
+}
+/* лампа включена: светлая тема */
+:root[data-theme=light]:not([data-skin]){--in:inset 0 2px 6px #fff,inset 0 -20px 24px -20px var(--fall);--drop:0 1px 2px var(--shade),0 26px 44px -30px var(--fall);--lip:inset 0 1px 0 #fff,0 -14px 40px var(--shade);--edge:linear-gradient(222deg,#fff 0,#fff 14%,var(--line) 60%,var(--line) 100%);--well-in:inset 0 1px 4px var(--fall),0 1px 0 #fff;--key:linear-gradient(180deg,#fffdfa,var(--surface));--key-b:#fff var(--line) var(--line);--key-in:0 1px 2px var(--fall);--num:var(--line);--pad-in:0 0 0 1px var(--line),inset 0 1px 0 #fff;--ico:linear-gradient(180deg,#fffdfa,var(--surface));--ico-b:var(--line);--ico-in:0 1px 2px var(--shade);--page:#f7f0e9;--well:#e8dacd;--screen:#efe3d9;--shade:#3a1a1c14;--fall:#3a1a1c59;--lid:linear-gradient(222deg,#fff 0,#fffdfa 14%,#fefbf7 34%,#fdf9f4 60%,#fbf5ef 100%);--palm:linear-gradient(204deg,#fff 0,#fefbf7 120px,#fdf9f4 420px);--slab:linear-gradient(200deg,#fff 0,#fefbf7 90px,#fdf8f3 320px);--deck:linear-gradient(200deg,#f9efe6 0,#f2e6dc 120px,#efe1d6 380px);--pad:linear-gradient(200deg,#fffaf5 0,#f7ece3 60%,#f3e6db 100%)}
