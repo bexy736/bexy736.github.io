@@ -210,7 +210,7 @@ const pic = $('.hero-pic'), grid = $('.hero-grid'), kick = $('.hero .kicker'), m
 const star = on => $$('.sband-row i').forEach(i => { i.textContent = on ? '\u2744\uFE0E' : '✱'; });
 const mount = () => { if (ready) return; ready = true; document.body.append(defs); if (!$('.delo')) main.prepend(top);
   if (hero) { snow.setAttribute('aria-hidden', 'true'); hero.prepend(snow); grid.insertBefore(elka, pic); grid.append(gifts); kick && kick.append(count);
-    const im = new Image(); im.onload = () => { pic.append(hat); pic.classList.add('hat'); }; im.src = 'ny/shapka.webp'; }
+    const im = new Image(); im.onload = () => { if (!ready) return; pic.append(hat); pic.classList.add('hat'); }; im.src = 'ny/shapka.webp'; }
   star(true); layBulbs(); tick(); };
 const unmount = () => { if (!ready) return; top.remove(); [snow, elka, gifts, count, hat, capCv].forEach(e => e && e.remove()); pic && pic.classList.remove('hat'); star(false); ready = false; cap = null; cnt = ''; W = 0; };
 /* «Мемы» и Windows 98: у каждого свои украшения в skins/ny-….js, грузятся только вместе с дизайном */
@@ -221,7 +221,8 @@ NY.add = (s, o) => { SK[s] = o; if (cur === s) o.on(); };
 let timer = 0; const clock = () => { if (on() && !timer) { tick(); timer = setInterval(tick, 1000); } else if (!on()) { clearInterval(timer); timer = 0; } };
 const refresh = () => { if (noir()) { mount(); layBulbs(); sizeSnow(); buildCap(); if (RM && cap) drawCap(); go(); } };
 let rs = 0; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(refresh, 160); });
-new MutationObserver(() => { on() ? refresh() : unmount(); skins(); clock(); }).observe(root, {attributes: true, attributeFilter: ['data-ny', 'data-skin']});
+// сменили дизайн или кончились праздники: украшения «Нуара» убираем, иначе они остаются без стилей и раздвигают страницу
+new MutationObserver(() => { noir() ? refresh() : unmount(); skins(); clock(); }).observe(root, {attributes: true, attributeFilter: ['data-ny', 'data-skin']});
 if (on()) { const start = () => { refresh(); skins(); clock(); received(); }; const fonts = document.fonts && document.fonts.load ? document.fonts.load('700 100px Oswald', 'БЕКДИЯР').catch(() => {}) : Promise.resolve();
   fonts.then(() => setTimeout(start, RM ? 0 : 60));
   // снег ложится на буквы, когда они выехали на место
